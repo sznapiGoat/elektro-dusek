@@ -1,0 +1,93 @@
+import type { Metadata, Viewport } from 'next';
+import { Fraunces, IBM_Plex_Mono, Source_Sans_3 } from 'next/font/google';
+
+import './globals.css';
+
+import { Footer } from '@/components/footer';
+import { Header } from '@/components/header';
+import { BASE_URL } from '@/lib/seo';
+import { site } from '@/lib/site';
+
+/*
+ * Fraunces carries the warmth the brief asks for without the Playfair look
+ * every other trade site uses. Source Sans 3 sets long Czech body copy
+ * comfortably, and IBM Plex Mono supplies the panel-label voice.
+ * All three ship latin-ext, which Czech diacritics require.
+ */
+/*
+ * Font payload is the single biggest lever on mobile LCP here, so each family
+ * ships only what the design actually uses:
+ *  - Fraunces without the SOFT/WONK axes (nothing in the CSS varies them)
+ *  - IBM Plex Mono at one weight, unpreloaded — it only sets small labels,
+ *    so letting it swap in keeps it out of the critical path
+ */
+const display = Fraunces({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-display',
+});
+
+const body = Source_Sans_3({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-body',
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400'],
+  display: 'swap',
+  variable: '--font-mono',
+  preload: false,
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(BASE_URL),
+  title: {
+    default: `${site.name} | Elektroinstalace a revize Znojmo`,
+    template: `%s`,
+  },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name }],
+  creator: site.name,
+  publisher: site.name,
+  formatDetection: { telephone: true, address: true, email: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#F6F2EA',
+  colorScheme: 'light',
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html
+      lang="cs"
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
+    >
+      <body className="flex min-h-dvh flex-col">
+        <a
+          href="#obsah"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-cream"
+        >
+          Přeskočit na obsah
+        </a>
+        <Header />
+        <main id="obsah" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  /* Visible, branded focus ring everywhere — never removed */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brick ring-offset-2 ring-offset-cream rounded-sm;
+  }
+
+  ::selection {
+    @apply bg-brick text-cream;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /*
+   * Signature element: the light line.
+   * Every good photo in this client's portfolio is a line of warm LED light
+   * set into architecture. That line is the site's only decorative device —
+   * it divides sections, underlines the active nav item, and marks hover.
+   */
+  .light-line {
+    @apply relative block h-px w-full border-0;
+    background-image: linear-gradient(
+      to right,
+      transparent 0%,
+      theme('colors.ember') 18%,
+      theme('colors.ember') 82%,
+      transparent 100%
+    );
+  }
+
+  .light-line::after {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 -top-px h-[3px];
+    background-image: linear-gradient(
+      to right,
+      transparent 0%,
+      theme('colors.ember') 18%,
+      theme('colors.ember') 82%,
+      transparent 100%
+    );
+    filter: blur(3px);
+    opacity: 0.55;
+  }
+
+  /* Panel label — set like the printed strips on a Loxone distribution board */
+  .panel-label {
+    @apply font-mono text-label uppercase text-slate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
