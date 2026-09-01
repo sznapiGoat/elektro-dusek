@@ -1,13 +1,17 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { Breadcrumbs, type Crumb } from '@/components/breadcrumbs';
 import { CTASection } from '@/components/cta-section';
 import { JsonLd } from '@/components/json-ld';
-import { Container, PanelLabel, PlaceholderNote } from '@/components/primitives';
+import {
+  Container,
+  PanelLabel,
+  PlaceholderImage,
+  PlaceholderNote,
+} from '@/components/primitives';
 import { DrawnLightLine, Reveal } from '@/components/reveal';
-import { images } from '@/lib/images';
+import { Testimonials } from '@/components/testimonials';
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 import { serviceAreas, site } from '@/lib/site';
 
@@ -47,18 +51,10 @@ export default function ONasPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <figure>
-                <Image
-                  src={images.van}
-                  alt="Servisní dodávka Elektro Dušek s firemním polepem a telefonním číslem, připravená na výjezd"
-                  sizes="(min-width: 1280px) 460px, (min-width: 1024px) 38vw, 100vw"
-                  placeholder="blur"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-                <figcaption className="mt-3 font-mono text-label uppercase text-slate">
-                  Na cestě po znojemském okrese
-                </figcaption>
-              </figure>
+              <PlaceholderImage
+                ratio="aspect-[4/3]"
+                brief="Fotka rodiny nebo majitele — ideálně na stavbě v pracovním, ne portrét v ateliéru. Tohle je na stránce o rodinné firmě nejdůležitější obrázek."
+              />
             </div>
           </div>
         </Container>
@@ -161,6 +157,46 @@ export default function ONasPage() {
           </div>
         </Container>
       </section>
+
+      {/* ------------------------------------------------- Who turns up */}
+      <section className="border-t border-hairline py-20 lg:py-28">
+        <Container>
+          <Reveal className="max-w-2xl">
+            <PanelLabel>Lidé</PanelLabel>
+            <h2 className="mt-5 text-display-sm">Kdo k vám přijede</h2>
+            <p className="mt-6 leading-relaxed text-slate">
+              Malá firma znamená, že víte, kdo vám stojí v obýváku. Zakázku
+              vede od prohlídky po předání stejný člověk.
+            </p>
+          </Reveal>
+
+          <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              'Majitel — jméno, role, kolik let v oboru, co má na starosti.',
+              'Revizní technik — jméno, číslo osvědčení a jeho rozsah.',
+              'Další člen týmu — případně vynechat, pokud je firma dvoučlenná.',
+            ].map((brief, i) => (
+              <Reveal as="li" key={i} index={i}>
+                <PlaceholderImage
+                  ratio="aspect-[4/5]"
+                  brief={`Portrét: ${brief}`}
+                />
+              </Reveal>
+            ))}
+          </ul>
+
+          <Reveal className="mt-10 max-w-2xl">
+            <PlaceholderNote>
+              [PLACEHOLDER — chybí podklady] Tahle sekce je pro důvěru
+              nejdůležitější na celém webu a zatím na ni nemáme ani jednu
+              fotku ani jméno. Bez nich ji před spuštěním raději odstraňte,
+              než abyste ji plnili fotkami ze stocku.
+            </PlaceholderNote>
+          </Reveal>
+        </Container>
+      </section>
+
+      <Testimonials />
 
       <CTASection
         eyebrow="Spolupráce"

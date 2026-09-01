@@ -8,6 +8,7 @@ import { Container, PanelLabel } from '@/components/primitives';
 import { Reveal } from '@/components/reveal';
 import { ServiceAreaMap } from '@/components/service-area-map';
 import { ServiceCard } from '@/components/service-card';
+import { Testimonials } from '@/components/testimonials';
 import { TrustStrip } from '@/components/trust-strip';
 import { services } from '@/content/services';
 import { images } from '@/lib/images';
@@ -98,7 +99,7 @@ export default function HomePage() {
                     alt={shot.alt}
                     sizes="(min-width: 1280px) 390px, (min-width: 768px) 31vw, 100vw"
                     placeholder="blur"
-                    className="aspect-[4/3] w-full object-cover"
+                    className="aspect-[3/2] w-full object-cover"
                   />
                   <figcaption className="mt-3 font-mono text-label uppercase text-slate">
                     {shot.caption}
@@ -109,6 +110,8 @@ export default function HomePage() {
           </ul>
         </Container>
       </section>
+
+      <Testimonials />
 
       <ServiceAreaMap />
 

@@ -48,6 +48,44 @@ export function PanelLabel({
 }
 
 /**
+ * Stands in for a photo the client hasn't supplied yet. Deliberately looks
+ * like a hole in the page rather than a design element — the brief was
+ * explicit that no more stock photography goes in.
+ */
+export function PlaceholderImage({
+  ratio = 'aspect-[3/2]',
+  brief,
+  className,
+}: {
+  ratio?: string;
+  /** What should be shot to fill this slot. */
+  brief: string;
+  className?: string;
+}) {
+  return (
+    <div
+      role="img"
+      aria-label={`Místo pro fotografii: ${brief}`}
+      className={cn(
+        'flex flex-col items-center justify-center gap-3 border-2 border-dashed border-brick/40 bg-brick-tint/40 px-6 py-10 text-center',
+        ratio,
+        className,
+      )}
+    >
+      <span aria-hidden="true" className="font-mono text-2xl text-brick/50">
+        ▢
+      </span>
+      <span className="font-mono text-label uppercase text-brick-dark">
+        Chybí fotografie
+      </span>
+      <span className="max-w-[32ch] text-sm leading-relaxed text-brick-dark/90">
+        {brief}
+      </span>
+    </div>
+  );
+}
+
+/**
  * Flags content that is not yet confirmed by the client. Deliberately loud —
  * it must be impossible to ship one of these to production by accident.
  */

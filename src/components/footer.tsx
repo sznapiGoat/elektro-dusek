@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Mail, Phone } from 'lucide-react';
 
+import { Logo } from '@/components/logo';
 import { Container, PanelLabel } from '@/components/primitives';
 import { services } from '@/content/services';
 import { primaryNav, serviceAreas, site } from '@/lib/site';
@@ -15,9 +16,7 @@ export function Footer() {
       <Container>
         <div className="grid gap-12 py-16 md:grid-cols-12 lg:py-20">
           <div className="md:col-span-5">
-            <p className="font-display text-2xl text-cream">
-              Elektro <span className="text-ember">Dušek</span>
-            </p>
+            <Logo inverse className="h-14" title="Elektro Dušek" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed">
               {site.tagline}. Rodinná firma ze Znojma pro Znojmo a okolí do{' '}
               {site.serviceRadiusKm} km.

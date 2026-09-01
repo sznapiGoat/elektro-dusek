@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Phone, X } from 'lucide-react';
 
+import { Logo } from '@/components/logo';
 import { Container } from '@/components/primitives';
 import { Button } from '@/components/ui/button';
 import { primaryNav, site } from '@/lib/site';
@@ -31,14 +32,9 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-hairline bg-cream/85 backdrop-blur-md">
       <Container>
         <div className="flex h-16 items-center justify-between gap-4 lg:h-20">
-          <Link href="/" className="group flex shrink-0 items-baseline gap-2">
-            <span className="font-display text-xl font-semibold tracking-tight lg:text-2xl">
-              Elektro
-            </span>
-            <span className="font-display text-xl font-semibold tracking-tight text-brick lg:text-2xl">
-              Dušek
-            </span>
-            <span className="sr-only">— domů</span>
+          <Link href="/" className="flex shrink-0 items-center">
+            <Logo className="h-9 lg:h-11" />
+            <span className="sr-only">Elektro Dušek — domů</span>
           </Link>
 
           <nav aria-label="Hlavní navigace" className="hidden xl:block">
