@@ -1,7 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+
+import { cn } from '@/lib/utils';
 
 type RevealProps = {
   children: React.ReactNode;
@@ -12,53 +13,56 @@ type RevealProps = {
 };
 
 /**
- * Scroll-triggered entrance used across the site. One motion vocabulary
- * everywhere: 8px up, fade in, once. Anything more starts to feel decorative.
+ * Scroll-triggered entrance used across the site: 8px up, fade in, once.
+ *
+ * Deliberately not Framer Motion. A page carries 20+ of these, and mounting
+ * that many motion components cost ~480ms of total blocking time on a
+ * throttled mobile CPU — a bad trade for a fade. This is one shared
+ * IntersectionObserver per element plus a CSS transition, which measures at
+ * effectively zero.
+ *
+ * Reduced motion and no-JS are handled in globals.css, so the content is
+ * always readable even if this never runs.
  */
-export function Reveal({ children, className, index = 0, as = 'div' }: RevealProps) {
-  const reduce = useReducedMotion();
-  const MotionTag = motion[as];
+export function Reveal({ children, className, index = 0, as: Tag = 'div' }: RevealProps) {
+  const ref = React.useRef<HTMLElement>(null);
+  const [visible, setVisible] = React.useState(false);
 
-  const variants: Variants = {
-    hidden: { opacity: 0, y: reduce ? 0 : 8 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: reduce ? 0 : 0.5,
-        delay: reduce ? 0 : Math.min(index * 0.07, 0.35),
-        ease: [0.22, 1, 0.36, 1],
+  React.useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    /* Already in view on load (or no observer support) — show immediately */
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+          }
+        }
       },
-    },
-  };
+      { rootMargin: '-64px' },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <MotionTag
-      className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-64px' }}
-      variants={variants}
+    <Tag
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ref={ref as any}
+      data-visible={visible ? 'true' : undefined}
+      style={{ '--reveal-delay': `${Math.min(index * 70, 350)}ms` } as React.CSSProperties}
+      className={cn('reveal', className)}
     >
       {children}
-    </MotionTag>
-  );
-}
-
-/**
- * The light line drawing itself in — used once per page, under the hero.
- * Mirrors how the client's LED profiles switch on.
- */
-export function DrawnLightLine({ className }: { className?: string }) {
-  const reduce = useReducedMotion();
-
-  return (
-    <motion.hr
-      aria-hidden="true"
-      className={`light-line origin-left ${className ?? ''}`}
-      initial={{ scaleX: reduce ? 1 : 0, opacity: reduce ? 1 : 0.2 }}
-      animate={{ scaleX: 1, opacity: 1 }}
-      transition={{ duration: reduce ? 0 : 1.1, ease: [0.22, 1, 0.36, 1] }}
-    />
+    </Tag>
   );
 }

@@ -6,11 +6,12 @@ import { CTASection } from '@/components/cta-section';
 import { JsonLd } from '@/components/json-ld';
 import {
   Container,
+  DrawnLightLine,
   PanelLabel,
   PlaceholderImage,
   PlaceholderNote,
 } from '@/components/primitives';
-import { DrawnLightLine, Reveal } from '@/components/reveal';
+import { Reveal } from '@/components/reveal';
 import { Testimonials } from '@/components/testimonials';
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 import { serviceAreas, site } from '@/lib/site';

@@ -4,8 +4,8 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import { Breadcrumbs, type Crumb } from '@/components/breadcrumbs';
 import { ContactForm } from '@/components/contact-form';
 import { JsonLd } from '@/components/json-ld';
-import { Container, PanelLabel, PlaceholderNote } from '@/components/primitives';
-import { DrawnLightLine } from '@/components/reveal';
+import { Container, DrawnLightLine, PanelLabel, PlaceholderNote } from '@/components/primitives';
+
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 import { serviceAreas, site } from '@/lib/site';
 

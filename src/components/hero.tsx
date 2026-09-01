@@ -2,8 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Phone } from 'lucide-react';
 
-import { Container, PanelLabel } from '@/components/primitives';
-import { DrawnLightLine } from '@/components/reveal';
+import { Container, DrawnLightLine, PanelLabel } from '@/components/primitives';
+
 import { Button } from '@/components/ui/button';
 import { images } from '@/lib/images';
 import { site } from '@/lib/site';

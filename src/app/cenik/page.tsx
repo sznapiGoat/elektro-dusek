@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { Breadcrumbs, type Crumb } from '@/components/breadcrumbs';
 import { CTASection } from '@/components/cta-section';
 import { JsonLd } from '@/components/json-ld';
-import { Container, PanelLabel, PlaceholderNote } from '@/components/primitives';
+import { Container, DrawnLightLine, PanelLabel, PlaceholderNote } from '@/components/primitives';
 import { PricingTable } from '@/components/pricing-table';
-import { DrawnLightLine, Reveal } from '@/components/reveal';
+import { Reveal } from '@/components/reveal';
 import { PRICING_IS_PLACEHOLDER, priceGroups } from '@/content/pricing';
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 

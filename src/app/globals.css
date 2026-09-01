@@ -68,6 +68,26 @@
     opacity: 0.55;
   }
 
+  /*
+   * Scroll reveal. The JS side only flips data-visible; everything else is
+   * CSS, which is what keeps 20+ of these off the main thread.
+   */
+  .reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
   /* Panel label — set like the printed strips on a Loxone distribution board */
   .panel-label {
     @apply font-mono text-label uppercase text-slate;
@@ -77,6 +97,12 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Never leave revealed content stuck at opacity 0 */
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 
   *,
