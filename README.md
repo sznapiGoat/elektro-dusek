@@ -1,7 +1,7 @@
 # Elektro Dušek — demo web
 
 Vícestránkový demo web pro Elektro Dušek (Znojmo). Next.js 14 App Router,
-TypeScript, Tailwind, shadcn/ui patterns, Framer Motion. Bez CMS — obsah je
+TypeScript, Tailwind, shadcn/ui patterns. Bez CMS — obsah je
 zatím napevno v `src/content/`, strukturovaný tak, aby šel později přenést do
 Sanity bez přepisování komponent.
 
@@ -65,21 +65,62 @@ omylem nasadit.
 Záměrně **nejsou** nikde uvedeny roky praxe, počty zakázek ani certifikace —
 na stávajícím webu klienta pro ně není podklad.
 
-## Obrázky k výměně
+## Logo
 
-Všechny fotky jsou vlastní realizace klienta, žádný stock. Dvě věci ale chtějí
-řešit před ostrým spuštěním:
+Wordmark v `src/components/logo.tsx` navazuje na reálný polep firemní dodávky —
+červené DUŠEK, pod ním černé ELEKTRO, blesk místo háčku nad Š. Oproti polepu
+jsou obě slova opticky stejně široká (řeší se velikostí, ne záporným
+prostrkáním) a blesk už nekoliduje s písmenem.
 
-1. **Vodoznak.** Devět z deseti fotek má vypálené „HUAWEI Mate 9 / LEICA DUAL
-   CAMERA“ v levém dolním rohu. Je vidět zejména na homepage v sekci
-   „Z realizací“. Ideálně sehnat originály bez vodoznaku, jinak oříznout.
-2. **Fotka dodávky** (`428502329_…jpg`, použitá na `/o-nas`) má přes pravý horní
-   roh černý diagonální artefakt.
+Je převedený na křivky, takže kvůli logu se nestahuje žádný font. Regenerace
+(jen pokud se mění samotný wordmark):
 
-Chybí a stálo by za to dofotit: portrét majitele nebo rodiny (stránka `/o-nas`
-je teď bez lidí, což je u „rodinné firmy“ škoda) a jedna fotka z průběhu revize.
+```bash
+npm i -D opentype.js
+node scripts/build-logo.mjs cesta/k/Montserrat-ExtraBold.ttf
+```
+
+Zapíše `src/components/logo-paths.ts`. Písmo je Montserrat ExtraBold (SIL OFL).
+Favicon (`src/app/icon.svg`) používá stejnou geometrii blesku.
+
+## Obrázky
+
+Všechny fotky jsou vlastní realizace klienta, žádný stock. Originály zůstávají
+v `public/images/`, web používá zpracovanou sadu v `public/images/web/`:
+
+```bash
+node scripts/prepare-images.mjs
+```
+
+Co je vyřešené a co ne:
+
+- **Vodoznak „HUAWEI Mate 9 / LEICA DUAL CAMERA“** byl u všech osmi dotčených
+  fotek odříznutý (spodních ~10 %, z 1440×1080 na 1440×970).
+- **Fotka dodávky se nepoužívá.** Černý diagonální artefakt přes pravý horní
+  roh se vertikálně překrývá s logem na boku auta, takže žádný ořez neodstraní
+  artefakt, aniž by usekl logo. Potřebuje přefotit, ne opravit.
+
+Chybí a je potřeba dofotit:
+
+- **Fotka rodiny / majitele.** Na `/o-nas` je na to připravené místo označené
+  jako `PlaceholderImage`. U webu, který prodává „rodinnou firmu“, je to
+  nejdůležitější chybějící podklad.
+- Portréty do sekce „Kdo k vám přijede“.
+- Jedna fotka z průběhu revize.
 
 Soupis a popisky jsou v `src/lib/images.ts`.
+
+## Reference
+
+Sekce referencí (`src/components/testimonials.tsx`) je postavená, ale texty
+v `src/content/testimonials.ts` **nejsou skutečné recenze** — je to zadání pro
+klienta. Vymýšlet reference by bylo klamání návštěvníků a u strukturovaných dat
+typu `Review` navíc porušení pravidel Googlu, takže `Review` / `AggregateRating`
+JSON-LD je záměrně vypnuté.
+
+Až přijdou reálné reference: přepsat pole v `testimonials.ts`, přepnout
+`TESTIMONIALS_ARE_PLACEHOLDER` na `false` a teprve pak zvážit `Review` markup.
+Ke každé referenci je potřeba souhlas zákazníka se zveřejněním.
 
 ## Kontaktní formulář
 
@@ -100,31 +141,49 @@ z toho, co klient reálně montuje: lineární LED profily v podhledech.
 Mapa působnosti (`ServiceAreaMap`) je vlastní SVG schéma, ne vložená
 Google/OSM mapa — žádný požadavek na třetí stranu, žádný dopad na CWV.
 
-Animace: pouze Framer Motion (`Reveal`, `DrawnLightLine`), všude respektuje
-`prefers-reduced-motion`. anime.js nasazený není — nebyl pro nic potřeba.
+Animace: `Reveal` (IntersectionObserver + CSS tranzice) a `DrawnLightLine`
+(čistě CSS). Framer Motion byl původně nasazený, ale měření na produkci ukázalo
+480 ms total blocking time — dvacet motion komponent na stránku za prostý fade
+se nevyplatí, takže je vyhozený. anime.js nasazený není, nebyl pro nic potřeba.
+Obojí respektuje `prefers-reduced-motion`; bez JS se obsah odkryje přes
+`<noscript>`.
 
 ## Lighthouse
 
-Měřeno lokálně proti produkčnímu buildu (`next build && next start`),
-Lighthouse 12.
+Měřeno proti nasazené produkci na `https://elektro-dusek.vercel.app`,
+Lighthouse 12, **mobilní profil** (4× CPU throttling, simulované pomalé 4G).
 
-| | perf | a11y | best practices | SEO |
-| --- | --- | --- | --- | --- |
-| desktop, všech 8 rout | 99–100 | 100 | 100 | **100** |
-| mobil, `/` | 88 | 100 | 100 | **100** |
-| mobil, `/elektroinstalace` | 91 | 100 | 100 | **100** |
+| routa | perf | a11y | best practices | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` | 94 | 100 | 100 | **100** | 3,0 s | 0 |
+| `/elektroinstalace` | 97 | 100 | 100 | **100** | 2,5 s | 0 |
+| `/cenik` | 98 | 100 | 100 | **100** | 2,4 s | 0 |
+| `/o-nas` | 98 | 100 | 100 | **100** | 2,3 s | 0 |
+| `/kontakt` | 96 | 100 | 100 | **100** | 2,7 s | 0 |
 
-SEO 100 na všech routách. Mobilní perf skóre drží LCP ~3,5 s — je to text
-nadpisu H1 a limituje ho swap display fontu přes simulované pomalé 4G proti
-localhostu bez CDN. Na Vercelu s edge cache to bude výrazně lepší; reálná
-čísla je potřeba ověřit až na nasazené preview URL. CLS je 0.
+Na desktopu je perf 99–100 na všech routách.
+
+Poznámky k měření:
+
+- SEO 100 na všech routách, CLS 0 všude.
+- LCP je na všech stránkách nadpis H1 a limituje ho swap display fontu.
+  Na homepage je 3,0 s (nad zeleným prahem 2,5 s), na ostatních routách
+  2,3–2,7 s. Homepage je nejdelší stránka, takže má nejvíc práce s layoutem.
+- Čísla mezi běhy kolísají o několik bodů podle vytížení měřicího stroje;
+  uvedené hodnoty jsou z klidného běhu. Reálná field data budou jiná.
 
 ## Nasazení
 
+Aktuálně nasazeno na **https://elektro-dusek.vercel.app** (produkce).
+
 ```bash
-npx vercel        # preview
 npx vercel --prod
 ```
 
-Před prvním nasazením nastavit `site.url` (viz výše). Žádné env proměnné
-projekt nepotřebuje.
+Pozn.: nasazeno na produkci záměrně — preview deploye jsou na tomhle účtu za
+Vercel SSO, takže by je klient neotevřel. Produkce je veřejná a indexovatelná,
+takže **placeholder ceník a neskutečné reference jsou veřejně vidět**. Než se
+web pustí na reálnou doménu, je potřeba vyřešit tabulku výše.
+
+`site.url` v `src/lib/site.ts` řídí kanonické URL, sitemapu i JSON-LD — při
+přechodu na vlastní doménu ho změnit. Žádné env proměnné projekt nepotřebuje.
