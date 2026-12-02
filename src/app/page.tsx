@@ -17,7 +17,7 @@ import { breadcrumbSchema, localBusinessSchema, pageMetadata } from '@/lib/seo';
 import { home } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Elektrikář Znojmo — elektroinstalace a revize | Elektro Dušek',
+  title: 'Elektrikář Znojmo: elektroinstalace a revize | Elektro Dušek',
   description:
     'Rodinná elektro firma ze Znojma. Elektroinstalace, revize elektro a revize spotřebičů pro Znojmo a okolí do 50 km. Zavolejte +420 721 172 057.',
   path: '/',
@@ -95,7 +95,7 @@ export default function HomePage() {
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="mt-3 font-mono text-label uppercase text-slate">
+                <figcaption className="mt-3 text-sm text-slate">
                   {shot.caption}
                 </figcaption>
               </figure>

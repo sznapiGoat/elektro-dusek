@@ -6,13 +6,13 @@ import { CTASection } from '@/components/cta-section';
 import { JsonLd } from '@/components/json-ld';
 import {
   Container,
-  DrawnLightLine,
   PanelLabel,
   PlaceholderImage,
   PlaceholderNote,
 } from '@/components/primitives';
 import { Reveal } from '@/components/reveal';
 import { Testimonials } from '@/components/testimonials';
+import { TESTIMONIALS_ARE_PLACEHOLDER } from '@/content/testimonials';
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 import { serviceAreas, site } from '@/lib/site';
 
@@ -22,7 +22,7 @@ const trail: Crumb[] = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: 'O nás — rodinná elektro firma ze Znojma | Elektro Dušek',
+  title: 'O nás: rodinná elektro firma ze Znojma | Elektro Dušek',
   description:
     'Elektro Dušek je rodinná firma ze Znojma s dlouholetou tradicí v oboru. Elektroinstalace, revize a poradenství pro Znojmo a okolí do 50 km.',
   path: '/o-nas',
@@ -39,13 +39,11 @@ export default function ONasPage() {
 
           <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <PanelLabel className="text-brick">O nás</PanelLabel>
-              <h1 className="mt-5 text-display">
+              <h1 className="text-display">
                 Rodinná firma ze Znojma
               </h1>
-              <DrawnLightLine className="mt-8 max-w-md" />
-              <p className="mt-8 max-w-prose text-lg leading-relaxed text-slate">
-                {site.tagline}. Děláme elektriku ve Znojmě a okolí — bez
+              <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-slate">
+                {site.tagline}. Děláme elektriku ve Znojmě a okolí, bez
                 dispečinku, bez subdodavatelů a bez toho, aby vám na stavbu
                 pokaždé přijel někdo jiný.
               </p>
@@ -54,7 +52,7 @@ export default function ONasPage() {
             <div className="lg:col-span-5">
               <PlaceholderImage
                 ratio="aspect-[4/3]"
-                brief="Fotka rodiny nebo majitele — ideálně na stavbě v pracovním, ne portrét v ateliéru. Tohle je na stránce o rodinné firmě nejdůležitější obrázek."
+                brief="Fotka rodiny nebo majitele, ideálně na stavbě v pracovním, ne portrét v ateliéru. Tohle je na stránce o rodinné firmě nejdůležitější obrázek."
               />
             </div>
           </div>
@@ -70,9 +68,9 @@ export default function ONasPage() {
               </Reveal>
 
               {[
-                'Elektrikařinu děláme v rodině dlouho a předává se u nás dál. To není marketingová věta — je to hlavní důvod, proč pracujeme tak, jak pracujeme. Když víte, že se za vámi za deset let někdo přijede podívat do rozvaděče, popisujete jističe pořádně hned napoprvé.',
+                'Elektrikařinu děláme v rodině dlouho a předává se u nás dál. Když víte, že se za vámi za deset let někdo přijede podívat do rozvaděče, popisujete jističe pořádně hned napoprvé.',
                 'Jsme malá firma a chceme jí zůstat. Zakázku vede od prohlídky po předání stejný člověk, takže se nestane, že by vám na dotaz nikdo neuměl odpovědět. Práci nepředáváme dál subdodavatelům, protože pak už nemáme na kvalitu vliv a přesto za ni ručíme.',
-                'Většinu zakázek nám dnes přinesou doporučení od lidí, pro které jsme už něco dělali. To je u řemesla ta nejlepší i nejnemilosrdnější zpětná vazba — jedna odbytá zakázka se v okrese roznese rychleji než deset povedených.',
+                'Většinu zakázek nám dnes přinesou doporučení od lidí, pro které jsme už něco dělali. To je u řemesla ta nejlepší i nejnemilosrdnější zpětná vazba: jedna odbytá zakázka se v okrese roznese rychleji než deset povedených.',
                 'Za ta léta jsme se posunuli od klasických rozvodů k instalacím, kde se řeší podsvícené podhledy, řízené větrání, tepelná čerpadla a sběrnicové systémy propojující světla, žaluzie a vytápění do jednoho celku. Základ ale zůstává stejný: čistě natažená kabeláž, správně dimenzované jištění a rozvaděč, ve kterém se dá vyznat.',
               ].map((paragraph, i) => (
                 <Reveal key={i} index={i}>
@@ -84,7 +82,7 @@ export default function ONasPage() {
 
               <Reveal className="pt-4">
                 <PlaceholderNote>
-                  [PLACEHOLDER — ověřit s klientem] Doplnit konkrétní údaje,
+                  [PLACEHOLDER: ověřit s klientem] Doplnit konkrétní údaje,
                   které tuhle stránku prodají: rok založení, počet lidí ve
                   firmě, jména a role členů rodiny, čísla osvědčení revizních
                   techniků, certifikace partnerů (např. Loxone) a IČO / DIČ do
@@ -163,8 +161,7 @@ export default function ONasPage() {
       <section className="border-t border-hairline py-20 lg:py-28">
         <Container>
           <Reveal className="max-w-2xl">
-            <PanelLabel>Lidé</PanelLabel>
-            <h2 className="mt-5 text-display-sm">Kdo k vám přijede</h2>
+            <h2 className="text-display-sm">Kdo k vám přijede</h2>
             <p className="mt-6 leading-relaxed text-slate">
               Malá firma znamená, že víte, kdo vám stojí v obýváku. Zakázku
               vede od prohlídky po předání stejný člověk.
@@ -173,9 +170,9 @@ export default function ONasPage() {
 
           <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              'Majitel — jméno, role, kolik let v oboru, co má na starosti.',
-              'Revizní technik — jméno, číslo osvědčení a jeho rozsah.',
-              'Další člen týmu — případně vynechat, pokud je firma dvoučlenná.',
+              'Majitel: jméno, role, kolik let v oboru, co má na starosti.',
+              'Revizní technik: jméno, číslo osvědčení a jeho rozsah.',
+              'Další člen týmu: případně vynechat, pokud je firma dvoučlenná.',
             ].map((brief, i) => (
               <Reveal as="li" key={i} index={i}>
                 <PlaceholderImage
@@ -188,7 +185,7 @@ export default function ONasPage() {
 
           <Reveal className="mt-10 max-w-2xl">
             <PlaceholderNote>
-              [PLACEHOLDER — chybí podklady] Tahle sekce je pro důvěru
+              [PLACEHOLDER: chybí podklady] Tahle sekce je pro důvěru
               nejdůležitější na celém webu a zatím na ni nemáme ani jednu
               fotku ani jméno. Bez nich ji před spuštěním raději odstraňte,
               než abyste ji plnili fotkami ze stocku.
@@ -197,11 +194,11 @@ export default function ONasPage() {
         </Container>
       </section>
 
-      <Testimonials />
+      {/* Placeholder references stay off the page until real ones arrive */}
+      {!TESTIMONIALS_ARE_PLACEHOLDER && <Testimonials />}
 
       <CTASection
-        eyebrow="Spolupráce"
-        title="Stavíte, rekonstruujete nebo potřebujete revizi?"
+        title="Novostavba, rekonstrukce nebo revize"
         text="Zavolejte a řekněte, o co jde. Domluvíme prohlídku a dáme vám termín, se kterým se dá počítat."
       />
     </>

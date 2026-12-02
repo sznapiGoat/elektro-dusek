@@ -11,7 +11,6 @@ export default function NotFound() {
         <div className="max-w-2xl">
           <PanelLabel className="text-brick">Chyba 404</PanelLabel>
           <h1 className="mt-5 text-display">Tahle stránka tu není</h1>
-          <hr aria-hidden="true" className="light-line mt-8 max-w-sm" />
           <p className="mt-8 text-lg leading-relaxed text-slate">
             Odkaz je nejspíš starý nebo v něm chybí písmeno. Zkuste některou ze
             služeb níž, nebo rovnou zavolejte.

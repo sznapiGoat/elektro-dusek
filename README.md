@@ -131,18 +131,21 @@ skutečné odesílání, stačí v `handleSubmit` vyměnit `window.location.href
 
 ## Design
 
-Paleta navazuje na stávající web (krémový podklad, tmavý text), akcentní
-červená `#BE3A22` je ale vzatá z reálného polepu firemní dodávky, ne z generické
-terakoty. Signaturním prvkem je **světelná linka** (`.light-line`
-v `globals.css`) — tenká teplá čára (bez glow — styl Řemeslo nepoužívá stíny), která odděluje sekce,
-podtrhává aktivní položku v navigaci a označuje hover na kartách. Vychází
-z toho, co klient reálně montuje: lineární LED profily v podhledech.
+Styl Řemeslo. Neutrální světlý podklad `paper` (#F4F4F2, barva bílých stěn
+a rozvaděče na fotkách klienta), tmavý `ink`, šedá `slate` a jediná výrazná
+barva: červená `brick` (#BE3A22) z polepu firemní dodávky. Původní krémový
+podklad a okrová „světelná linka“ jsou pryč: krémová + cihlová + okrová je
+typická paleta AI webů a teplý podklad se tloukl se studeným textem.
+Nadpisy Gabarito, text Source Sans 3, mono (IBM Plex Mono) jen na ceny
+a technické údaje. Žádné zaoblení, stíny ani gradienty.
+
+Signaturním prvkem je mapa působnosti kreslená jako schéma zapojení.
 
 Mapa působnosti (`ServiceAreaMap`) je vlastní SVG schéma, ne vložená
 Google/OSM mapa — žádný požadavek na třetí stranu, žádný dopad na CWV.
 
-Animace: `Reveal` (IntersectionObserver + CSS tranzice) a `DrawnLightLine`
-(čistě CSS). Framer Motion byl původně nasazený, ale měření na produkci ukázalo
+Animace: `Reveal` (IntersectionObserver + CSS tranzice) a krátký nástup
+hero (CSS). Framer Motion byl původně nasazený, ale měření na produkci ukázalo
 480 ms total blocking time — dvacet motion komponent na stránku za prostý fade
 se nevyplatí, takže je vyhozený. anime.js nasazený není, nebyl pro nic potřeba.
 Obojí respektuje `prefers-reduced-motion`; bez JS se obsah odkryje přes
@@ -182,7 +185,7 @@ npx vercel --prod
 
 Pozn.: nasazeno na produkci záměrně — preview deploye jsou na tomhle účtu za
 Vercel SSO, takže by je klient neotevřel. Produkce je veřejná a indexovatelná,
-takže **zástupné reference na `/o-nas` jsou veřejně vidět** (na homepage jsou skryté, dokud nepřijdou skutečné). Než se
+takže zástupné reference jsou skryté (homepage i `/o-nas`), dokud nepřijdou skutečné. Než se
 web pustí na reálnou doménu, je potřeba vyřešit tabulku výše.
 
 `site.url` v `src/lib/site.ts` řídí kanonické URL, sitemapu i JSON-LD — při

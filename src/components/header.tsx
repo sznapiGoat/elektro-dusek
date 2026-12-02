@@ -29,12 +29,12 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-cream">
+    <header className="sticky top-0 z-50 border-b border-hairline bg-paper">
       <Container>
         <div className="flex h-16 items-center justify-between gap-4 lg:h-20">
           <Link href="/" className="flex shrink-0 items-center">
             <Logo className="h-9 lg:h-11" />
-            <span className="sr-only">Elektro Dušek — domů</span>
+            <span className="sr-only">Elektro Dušek, domů</span>
           </Link>
 
           <nav aria-label="Hlavní navigace" className="hidden xl:block">
@@ -97,7 +97,7 @@ export function Header() {
       {open && (
         <div
           id="mobile-nav"
-          className="border-t border-hairline bg-cream xl:hidden"
+          className="border-t border-hairline bg-paper xl:hidden"
         >
           <Container>
             <nav aria-label="Mobilní navigace" className="py-2">

@@ -47,7 +47,7 @@ export function ServiceAreaMap() {
             </p>
             <p className="mt-4 max-w-[46ch] leading-relaxed text-slate">
               Nevíte, jestli k vám dojedeme? Zavolejte a řekněte obec. Odpovíme
-              hned, ne za dva dny.
+              hned.
             </p>
           </Reveal>
 
@@ -180,7 +180,7 @@ export function ServiceAreaMap() {
                   Znojmo
                 </text>
               </svg>
-              <figcaption className="mt-5 font-mono text-label uppercase text-slate">
+              <figcaption className="mt-5 text-sm text-slate">
                 Vzdálenosti jsou orientační
               </figcaption>
             </figure>

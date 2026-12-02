@@ -8,9 +8,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        /* Warm paper ground — carried over from the client's existing site */
-        cream: '#F6F2EA',
-        surface: '#FFFDF8',
+        /*
+         * Neutral off-white, the colour of the white walls and the white
+         * distribution board in the client's photos. The earlier warm cream
+         * was the stock "tasteful AI" background and clashed with the cool
+         * ink and slate.
+         */
+        paper: '#F4F4F2',
+        surface: '#FBFBFA',
         /* Navy-leaning charcoal, not pure black */
         ink: '#16191D',
         slate: '#565D66',
@@ -20,9 +25,7 @@ const config: Config = {
           dark: '#992C18',
           tint: '#F5E3DE',
         },
-        /* The warm LED tone the client actually installs — glow only, never text */
-        ember: '#E9A23B',
-        hairline: '#E4DDD0',
+        hairline: '#DCDCD7',
       },
       fontFamily: {
         display: ['var(--font-display)', 'system-ui', 'sans-serif'],
@@ -42,15 +45,6 @@ const config: Config = {
       maxWidth: {
         prose: '64ch',
         shell: '78rem',
-      },
-      keyframes: {
-        'line-draw': {
-          from: { transform: 'scaleX(0)' },
-          to: { transform: 'scaleX(1)' },
-        },
-      },
-      animation: {
-        'line-draw': 'line-draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards',
       },
     },
   },

@@ -12,7 +12,7 @@ const secondaryNav = primaryNav.filter(
 
 export function Footer() {
   return (
-    <footer className="border-t border-cream/10 bg-ink text-cream/85">
+    <footer className="border-t border-paper/10 bg-ink text-paper/85">
       <Container>
         <div className="grid gap-12 py-16 md:grid-cols-12 lg:py-20">
           <div className="md:col-span-5">
@@ -25,14 +25,14 @@ export function Footer() {
             <div className="mt-8 space-y-3">
               <a
                 href={`tel:${site.phoneHref}`}
-                className="flex items-center gap-3 text-lg text-cream underline-offset-4 transition-colors duration-150 hover:text-cream hover:underline"
+                className="flex items-center gap-3 text-lg text-paper underline-offset-4 transition-colors duration-150 hover:text-paper hover:underline"
               >
                 <Phone aria-hidden="true" className="size-4 shrink-0" />
                 {site.phone}
               </a>
               <a
                 href={`mailto:${site.email}`}
-                className="flex items-center gap-3 break-all text-cream underline-offset-4 transition-colors duration-150 hover:text-cream hover:underline"
+                className="flex items-center gap-3 break-all text-paper underline-offset-4 transition-colors duration-150 hover:text-paper hover:underline"
               >
                 <Mail aria-hidden="true" className="size-4 shrink-0" />
                 {site.email}
@@ -41,13 +41,13 @@ export function Footer() {
           </div>
 
           <nav aria-label="Služby" className="md:col-span-3">
-            <PanelLabel className="text-cream/75">Služby</PanelLabel>
+            <PanelLabel className="text-paper/75">Služby</PanelLabel>
             <ul className="mt-5 space-y-3 text-sm">
               {services.map((s) => (
                 <li key={s.slug}>
                   <Link
                     href={`/${s.slug}`}
-                    className="underline-offset-4 transition-colors duration-150 hover:text-cream hover:underline"
+                    className="underline-offset-4 transition-colors duration-150 hover:text-paper hover:underline"
                   >
                     {s.navLabel}
                   </Link>
@@ -57,13 +57,13 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Další stránky" className="md:col-span-2">
-            <PanelLabel className="text-cream/75">Firma</PanelLabel>
+            <PanelLabel className="text-paper/75">Firma</PanelLabel>
             <ul className="mt-5 space-y-3 text-sm">
               {secondaryNav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="underline-offset-4 transition-colors duration-150 hover:text-cream hover:underline"
+                    className="underline-offset-4 transition-colors duration-150 hover:text-paper hover:underline"
                   >
                     {item.label}
                   </Link>
@@ -73,19 +73,16 @@ export function Footer() {
           </nav>
 
           <div className="md:col-span-2">
-            <PanelLabel className="text-cream/75">Působíme v</PanelLabel>
+            <PanelLabel className="text-paper/75">Působíme v</PanelLabel>
             <p className="mt-5 text-sm leading-relaxed">
               {serviceAreas.slice(0, 6).join(', ')} a okolí.
             </p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-cream/10 py-8 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-t border-paper/10 py-8 text-xs">
           <p>
             © {new Date().getFullYear()} {site.name}. Všechna práva vyhrazena.
-          </p>
-          <p className="font-mono uppercase tracking-[0.14em] text-cream/75">
-            Znojmo · Jihomoravský kraj
           </p>
         </div>
       </Container>

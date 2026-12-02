@@ -16,27 +16,6 @@ export function Container({
 }
 
 /**
- * The signature light line. Renders as a decorative <hr>, so it stays out of
- * the accessibility tree while still being a real separator in the markup.
- */
-export function LightLine({ className }: { className?: string }) {
-  return <hr aria-hidden="true" className={cn('light-line', className)} />;
-}
-
-/**
- * The light line drawing itself in — used once per page, under the hero.
- * Mirrors how the client's LED profiles switch on. Pure CSS, no JavaScript.
- */
-export function DrawnLightLine({ className }: { className?: string }) {
-  return (
-    <hr
-      aria-hidden="true"
-      className={cn('light-line origin-left animate-line-draw', className)}
-    />
-  );
-}
-
-/**
  * Small mono label, set like the printed strips on a distribution board.
  * Renders as a <p> by default so it never competes with the heading outline.
  */

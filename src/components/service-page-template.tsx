@@ -5,7 +5,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { Breadcrumbs, type Crumb } from '@/components/breadcrumbs';
 import { CTASection } from '@/components/cta-section';
 import { JsonLd } from '@/components/json-ld';
-import { Container, DrawnLightLine, PanelLabel, PlaceholderNote } from '@/components/primitives';
+import { Container, PanelLabel, PlaceholderNote } from '@/components/primitives';
 import { Reveal } from '@/components/reveal';
 import { Button } from '@/components/ui/button';
 import type { Service } from '@/content/services';
@@ -54,10 +54,8 @@ export function ServicePageTemplate({
 
           <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <PanelLabel className="text-brick">{service.eyebrow}</PanelLabel>
-              <h1 className="mt-5 text-display">{service.h1}</h1>
-              <DrawnLightLine className="mt-8 max-w-md" />
-              <p className="mt-8 max-w-prose text-lg leading-relaxed text-slate">
+              <h1 className="text-display">{service.h1}</h1>
+              <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-slate">
                 {service.intro}
               </p>
 
@@ -204,7 +202,7 @@ export function ServicePageTemplate({
           <PanelLabel as="h2">Další služby</PanelLabel>
           <ul className="mt-8 grid gap-px border border-hairline bg-hairline sm:grid-cols-3">
             {others.map((other) => (
-              <li key={other.slug} className="bg-cream">
+              <li key={other.slug} className="bg-paper">
                 <Link
                   href={`/${other.slug}`}
                   className="group flex h-full flex-col justify-between gap-6 p-7 transition-colors hover:bg-surface"

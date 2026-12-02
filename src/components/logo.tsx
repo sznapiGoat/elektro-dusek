@@ -24,7 +24,7 @@ export function Logo({
   title,
 }: {
   className?: string;
-  /** For the dark footer: amber bolt and wordmark on cream. */
+  /** For the dark footer: amber bolt, paper wordmark. */
   inverse?: boolean;
   /** Set only when the logo is not accompanied by its own text. */
   title?: string;
@@ -38,7 +38,7 @@ export function Logo({
       className={cn('h-auto w-auto', className)}
     >
       {title && <title>{title}</title>}
-      <path d={logoWordmark} fill={inverse ? '#F6F2EA' : '#BE3A22'} />
+      <path d={logoWordmark} fill={inverse ? '#F4F4F2' : '#BE3A22'} />
       <path d={logoBolt} fill={inverse ? '#E9A23B' : '#BE3A22'} />
       <path d={logoDescriptor} fill={inverse ? '#E9A23B' : '#16191D'} />
     </svg>

@@ -4,7 +4,7 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import { Breadcrumbs, type Crumb } from '@/components/breadcrumbs';
 import { ContactForm } from '@/components/contact-form';
 import { JsonLd } from '@/components/json-ld';
-import { Container, DrawnLightLine, PanelLabel, PlaceholderNote } from '@/components/primitives';
+import { Container, PanelLabel, PlaceholderNote } from '@/components/primitives';
 
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 import { serviceAreas, site } from '@/lib/site';
@@ -15,7 +15,7 @@ const trail: Crumb[] = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Kontakt — elektrikář Znojmo | Elektro Dušek',
+  title: 'Kontakt: elektrikář Znojmo | Elektro Dušek',
   description:
     'Elektro Dušek, Znojmo. Telefon +420 721 172 057, e-mail dusekelektrikar@gmail.com. Elektroinstalace a revize pro Znojmo a okolí do 50 km.',
   path: '/kontakt',
@@ -31,11 +31,9 @@ export default function KontaktPage() {
           <Breadcrumbs trail={trail} />
 
           <div className="mt-10 max-w-3xl">
-            <PanelLabel className="text-brick">Kontakt</PanelLabel>
-            <h1 className="mt-5 text-display">Ozvěte se</h1>
-            <DrawnLightLine className="mt-8 max-w-md" />
-            <p className="mt-8 text-lg leading-relaxed text-slate">
-              Nejrychlejší je telefon — obvykle to zvedneme hned, a když ne,
+            <h1 className="text-display">Ozvěte se</h1>
+            <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-slate">
+              Nejrychlejší je telefon. Obvykle to zvedneme hned, a když ne,
               voláme zpátky. Když je to složitější, napište a přiložte půdorys
               nebo pár fotek.
             </p>
@@ -99,7 +97,7 @@ export default function KontaktPage() {
                 </div>
 
                 <PlaceholderNote>
-                  [PLACEHOLDER — ověřit s klientem] Doplnit fakturační adresu,
+                  [PLACEHOLDER: ověřit s klientem] Doplnit fakturační adresu,
                   IČO, DIČ a otevírací / provozní dobu. Provozní doba je zároveň
                   potřeba pro pole openingHours ve strukturovaných datech
                   LocalBusiness, které je zatím vynechané.

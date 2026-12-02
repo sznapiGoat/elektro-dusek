@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Breadcrumbs, type Crumb } from '@/components/breadcrumbs';
 import { CTASection } from '@/components/cta-section';
 import { JsonLd } from '@/components/json-ld';
-import { Container, DrawnLightLine, PlaceholderNote } from '@/components/primitives';
+import { Container, PlaceholderNote } from '@/components/primitives';
 import { PricingTable } from '@/components/pricing-table';
 import { Reveal } from '@/components/reveal';
 import { PRICING_IS_PLACEHOLDER, priceGroups } from '@/content/pricing';
@@ -33,10 +33,9 @@ export default function CenikPage() {
 
           <div className="mt-10 max-w-3xl">
             <h1 className="text-display">Kolik to bude stát</h1>
-            <DrawnLightLine className="mt-8 max-w-md" />
             <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-slate">
               Ceník níže je orientační. Konečnou cenu vždy dostanete až po
-              prohlídce, protože u elektriky rozhoduje stav objektu — jiná práce
+              prohlídce, protože u elektriky rozhoduje stav objektu: jiná práce
               je natáhnout kabel do sádrokartonu a jiná do metrové kamenné zdi.
             </p>
             <p className="mt-4 max-w-[46ch] leading-relaxed text-slate">
@@ -50,7 +49,7 @@ export default function CenikPage() {
               <PlaceholderNote>
                 [PLACEHOLDER PRICING] Všechny částky na této stránce jsou
                 zástupné a slouží jen k ukázce struktury ceníku. Před spuštěním
-                webu je nutné doplnit skutečné sazby od klienta — nebo celou
+                webu je nutné doplnit skutečné sazby od klienta, nebo celou
                 stránku nahradit textem „ceny na vyžádání“.
               </PlaceholderNote>
             </div>

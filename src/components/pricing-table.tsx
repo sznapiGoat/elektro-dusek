@@ -26,7 +26,7 @@ export function PricingTable({
       <div className="mt-8 overflow-x-auto">
         <table className="w-full min-w-[34rem] border-collapse text-left">
           <caption className="sr-only">
-            {group.title} — orientační ceník
+            {group.title}: ceník
             {isPlaceholder
               ? '. Pozor: uvedené částky jsou zástupné, nejde o platné ceny.'
               : ''}

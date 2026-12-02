@@ -16,7 +16,7 @@ export default function RevizeSpotrebicuPage() {
   return (
     <ServicePageTemplate
       service={service}
-      note="[PLACEHOLDER — ověřit s klientem] Doplnit konkrétní lhůty kontrol podle skupin spotřebičů a rozsah osvědčení technika, který revize spotřebičů provádí."
+      note="[PLACEHOLDER: ověřit s klientem] Doplnit konkrétní lhůty kontrol podle skupin spotřebičů a rozsah osvědčení technika, který revize spotřebičů provádí."
     />
   );
 }

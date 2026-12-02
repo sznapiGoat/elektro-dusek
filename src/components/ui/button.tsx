@@ -9,12 +9,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-brick text-cream hover:bg-brick-dark',
+        primary: 'bg-brick text-paper hover:bg-brick-dark',
         outline:
-          'border border-ink/25 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-cream',
+          'border border-ink/25 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-paper',
         ghost: 'text-ink hover:bg-ink/[0.06]',
         quiet:
-          'border border-cream/30 bg-transparent text-cream hover:bg-cream hover:text-ink',
+          'border border-paper/30 bg-transparent text-paper hover:bg-paper hover:text-ink',
       },
       size: {
         sm: 'h-9 px-3.5 text-sm',

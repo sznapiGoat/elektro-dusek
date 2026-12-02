@@ -3,13 +3,13 @@ import { ImageResponse } from 'next/og';
 import { site } from '@/lib/site';
 
 export const runtime = 'edge';
-export const alt = 'Elektro Dušek — elektroinstalace a revize, Znojmo a okolí';
+export const alt = 'Elektro Dušek: elektroinstalace a revize, Znojmo a okolí';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 /**
  * Shared social card for every route (Next applies this file convention to
- * nested segments too). Uses the site's own palette and the light-line motif
+ * nested segments too). Uses the site's own palette and a short red rule
  * rather than a screenshot, so it stays legible at thumbnail size.
  */
 export default function OpengraphImage() {
@@ -22,7 +22,7 @@ export default function OpengraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#F6F2EA',
+          backgroundColor: '#F4F4F2',
           padding: '72px 80px',
         }}
       >
@@ -53,15 +53,15 @@ export default function OpengraphImage() {
             <span style={{ color: '#BE3A22', marginLeft: 24 }}>Dušek</span>
           </div>
 
-          {/* The light line, flattened for static rendering */}
+          {/* Short rule in the accent red */}
           <div
             style={{
               display: 'flex',
-              height: 3,
-              width: 420,
+              height: 4,
+              width: 96,
               marginTop: 40,
               marginBottom: 40,
-              background: 'linear-gradient(to right, #E9A23B, rgba(233,162,59,0))',
+              background: '#BE3A22',
             }}
           />
 

@@ -33,11 +33,11 @@ export function Hero() {
       />
 
       <Container className="pb-12 pt-28 md:pb-20 lg:pb-24">
-        <h1 className="hero-in max-w-[18ch] text-display-lg text-cream">
+        <h1 className="hero-in max-w-[18ch] text-display-lg text-paper">
           {hero.title}
         </h1>
         <p
-          className="hero-in mt-5 max-w-[46ch] text-lg leading-relaxed text-cream/90"
+          className="hero-in mt-5 max-w-[46ch] text-lg leading-relaxed text-paper/90"
           style={{ '--hero-delay': '80ms' } as React.CSSProperties}
         >
           {hero.lead}

@@ -27,14 +27,14 @@ export const TESTIMONIALS_ARE_PLACEHOLDER = true;
 export const testimonials: Testimonial[] = [
   {
     quote:
-      'Sem patří reálná reference od zákazníka — ideálně 2–3 věty vlastními slovy o tom, co se dělalo a jak spolupráce probíhala. Nejlépe funguje konkrétnost: termín, komunikace, úklid po sobě.',
+      'Sem patří reálná reference od zákazníka, ideálně 2-3 věty vlastními slovy o tom, co se dělalo a jak spolupráce probíhala. Nejlépe funguje konkrétnost: termín, komunikace, úklid po sobě.',
     author: 'Jméno a příjmení',
     place: 'Obec',
     job: 'Typ zakázky',
   },
   {
     quote:
-      'Druhá reference. Vyplatí se mít reference k různým službám — jednu k elektroinstalaci novostavby, druhou k revizi, třetí k rekonstrukci, ať si v tom každý návštěvník najde svůj případ.',
+      'Druhá reference. Vyplatí se mít reference k různým službám: jednu k elektroinstalaci novostavby, druhou k revizi, třetí k rekonstrukci, ať si v tom každý návštěvník najde svůj případ.',
     author: 'Jméno a příjmení',
     place: 'Obec',
     job: 'Typ zakázky',

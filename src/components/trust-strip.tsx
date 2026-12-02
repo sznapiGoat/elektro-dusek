@@ -4,8 +4,8 @@ import { home } from '@/lib/site';
 
 /**
  * Who you are dealing with. Plain statements the client can stand behind —
- * no invented awards, counts or years. Set as a list beside the heading
- * rather than as cards, so it reads like a person talking.
+ * no invented awards, counts or years. Plain text under a heavy rule,
+ * not cards, so it reads like a person talking.
  *
  * The service area is covered by the map further down, so it isn't
  * repeated here.
@@ -16,15 +16,14 @@ export function TrustStrip() {
   return (
     <section className="border-t border-hairline py-16 lg:py-28">
       <Container>
-        <Reveal className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <h2 className="max-w-[18ch] text-display-sm lg:col-span-5">{title}</h2>
+        <Reveal>
+          <h2 className="max-w-[18ch] text-display-sm">{title}</h2>
 
-          <dl className="lg:col-span-7">
+          {/* Stacked under the heading, two columns: the services section
+              above already uses the heading-beside-list layout */}
+          <dl className="mt-10 grid gap-10 md:grid-cols-2 md:gap-16 lg:mt-14">
             {points.map((point) => (
-              <div
-                key={point.title}
-                className="border-t border-hairline py-7 first:border-t-0 first:pt-0 lg:first:pt-1"
-              >
+              <div key={point.title} className="border-t-2 border-ink pt-6">
                 <dt className="font-display text-xl font-semibold leading-snug">
                   {point.title}
                 </dt>

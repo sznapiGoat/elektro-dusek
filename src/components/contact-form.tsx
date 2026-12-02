@@ -137,7 +137,7 @@ export function ContactForm() {
         </Button>
         <p aria-live="polite" className="text-sm text-slate">
           {sent
-            ? 'Otevřeli jsme vám rozepsaný e-mail — zbývá ho odeslat.'
+            ? 'Otevřeli jsme vám rozepsaný e-mail, zbývá ho odeslat.'
             : 'Formulář otevře rozepsaný e-mail ve vašem poštovním programu.'}
         </p>
       </div>

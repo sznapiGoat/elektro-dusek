@@ -21,15 +21,15 @@ export function CTASection({
   text = 'Zavolejte nebo napište. Ozveme se zpátky s termínem a s tím, co k nacenění potřebujeme vědět.',
 }: CTASectionProps) {
   return (
-    <section className="bg-ink text-cream">
+    <section className="bg-ink text-paper">
       <Container>
         <div className="grid gap-10 py-16 lg:grid-cols-12 lg:items-end lg:py-28">
           <div className="lg:col-span-7">
             {eyebrow && (
-              <PanelLabel className="mb-5 text-cream/75">{eyebrow}</PanelLabel>
+              <PanelLabel className="mb-5 text-paper/75">{eyebrow}</PanelLabel>
             )}
-            <h2 className="max-w-[18ch] text-display-sm text-cream">{title}</h2>
-            <p className="mt-5 max-w-[46ch] leading-relaxed text-cream/85">{text}</p>
+            <h2 className="max-w-[18ch] text-display-sm text-paper">{title}</h2>
+            <p className="mt-5 max-w-[46ch] leading-relaxed text-paper/85">{text}</p>
           </div>
 
           <div className="flex flex-col gap-4 lg:col-span-5 lg:items-end">
@@ -39,11 +39,11 @@ export function CTASection({
                 {site.phone}
               </a>
             </Button>
-            <p className="text-cream/75">
+            <p className="text-paper/75">
               nebo napište na{' '}
               <a
                 href={`mailto:${site.email}`}
-                className="break-all text-cream underline decoration-cream/40 underline-offset-4 transition-colors duration-150 hover:decoration-cream"
+                className="break-all text-paper underline decoration-paper/40 underline-offset-4 transition-colors duration-150 hover:decoration-paper"
               >
                 {site.email}
               </a>

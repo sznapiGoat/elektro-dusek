@@ -38,7 +38,7 @@ export function MobileCallBar() {
   return (
     <div
       className={cn(
-        'fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-cream pb-[env(safe-area-inset-bottom)] transition-transform duration-150 ease-out md:hidden',
+        'fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-paper pb-[env(safe-area-inset-bottom)] transition-transform duration-150 ease-out md:hidden',
         heroCallVisible && 'translate-y-full',
       )}
     >
@@ -46,11 +46,11 @@ export function MobileCallBar() {
         href={`tel:${site.phoneHref}`}
         tabIndex={heroCallVisible ? -1 : undefined}
         aria-hidden={heroCallVisible || undefined}
-        className="flex h-16 items-center justify-center gap-3 bg-brick text-lg font-semibold text-cream active:bg-brick-dark [-webkit-tap-highlight-color:transparent]"
+        className="flex h-16 items-center justify-center gap-3 bg-brick text-lg font-semibold text-paper active:bg-brick-dark [-webkit-tap-highlight-color:transparent]"
       >
         <Phone aria-hidden="true" className="size-5" />
         Zavolat
-        <span className="font-normal tabular-nums text-cream/85">{site.phone}</span>
+        <span className="font-normal tabular-nums text-paper/85">{site.phone}</span>
       </a>
     </div>
   );

@@ -62,8 +62,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  /* Same value as the cream token; viewport metadata can't read Tailwind */
-  themeColor: '#F6F2EA',
+  /* Same value as the paper token; viewport metadata can't read Tailwind */
+  themeColor: '#F4F4F2',
   viewportFit: 'cover',
   colorScheme: 'light',
 };
@@ -87,7 +87,7 @@ export default function RootLayout({
       <body className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
         <a
           href="#obsah"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-cream"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
         >
           Přeskočit na obsah
         </a>

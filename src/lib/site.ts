@@ -37,7 +37,7 @@ export const hero = {
 export const home = {
   services: {
     title: 'Čtyři věci, které umíme pořádně',
-    lead: 'Neděláme všechno. Držíme se elektroinstalací, revizí a poradenství — a v tom se snažíme být lepší než firma, která bere každou práci.',
+    lead: 'Neděláme všechno. Držíme se elektroinstalací, revizí a poradenství a v tom se snažíme být lepší než firma, která bere každou práci.',
   },
   about: {
     title: 'Malá firma, ve které víte, kdo vám sahá na elektriku',
@@ -54,12 +54,12 @@ export const home = {
   },
   work: {
     title: 'Velká část naší práce je světlo',
-    lead: 'Lineární profily v podhledech, nasvícené niky, podsvícené stropy. Vypadá to jednoduše až potom — plánuje se to dřív, než se postaví sádrokarton.',
-    /* First shot is the tall one in the gallery */
+    lead: 'Lineární profily v podhledech, nasvícené niky, podsvícené stropy. Vypadá to jednoduše až potom. Plánuje se to dřív, než se postaví sádrokarton.',
+    /* First shot is the portrait one, shown first in the gallery row */
     shots: [
       {
         image: 'panel',
-        alt: 'Domovní rozvaděč zapojený firmou Elektro Dušek — popsané jističe, proudové chrániče a moduly sběrnicového systému Loxone',
+        alt: 'Domovní rozvaděč zapojený firmou Elektro Dušek: popsané jističe, proudové chrániče a moduly sběrnicového systému Loxone',
         caption: 'Rozvaděč rodinného domu, každý okruh popsaný',
       },
       {

@@ -32,9 +32,9 @@ export const priceGroups: PriceGroup[] = [
       'Montáž elektroinstalace naceňujeme podle náročnosti a rozsahu. Cena revize záleží na velikosti objektu.',
     rows: [
       { label: 'Revize elektroinstalace', note: 'podle rozsahu', unit: 'od', price: '1 150 Kč' },
-      { label: 'Měření a zkoušení elektrických zařízení', unit: '—', price: '1 150 Kč' },
+      { label: 'Měření a zkoušení elektrických zařízení', unit: '', price: '1 150 Kč' },
       { label: 'Výměna elektroinstalačních prvků', unit: 'hod', price: '500 Kč' },
-      { label: 'Montáž elektroinstalace', unit: '—', price: 'podle rozsahu' },
+      { label: 'Montáž elektroinstalace', unit: '', price: 'podle rozsahu' },
     ],
   },
   {

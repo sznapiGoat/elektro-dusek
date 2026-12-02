@@ -16,7 +16,7 @@ export default function RevizeElektroPage() {
   return (
     <ServicePageTemplate
       service={service}
-      note="[PLACEHOLDER — ověřit s klientem] Revizní činnost smí vykonávat pouze technik s platným osvědčením. Doplnit jméno revizního technika, číslo osvědčení a jeho rozsah (např. E2/A) podle skutečných dokladů, případně uvést, že revize zajišťujeme prostřednictvím partnera."
+      note="[PLACEHOLDER: ověřit s klientem] Revizní činnost smí vykonávat pouze technik s platným osvědčením. Doplnit jméno revizního technika, číslo osvědčení a jeho rozsah (např. E2/A) podle skutečných dokladů, případně uvést, že revize zajišťujeme prostřednictvím partnera."
     />
   );
 }
