@@ -90,10 +90,10 @@ export const services: Service[] = [
     intro:
       'Výchozí revize po nové instalaci, pravidelné revize podle lhůt a revize po rekonstrukci ve Znojmě a okolí. Revizní zprávu píšeme tak, aby se v ní dalo číst i bez elektrotechnického vzdělání.',
     body: [
-      'Revize elektroinstalace není razítko na papíře. Je to měření a prohlídka, které mají odpovědět na jednu otázku: může tahle instalace bez rizika dělat to, co po ní chcete. Proto při revizi neprocházíme jen rozvaděč, ale i stav vodičů, jištění jednotlivých okruhů, funkci proudových chráničů, spojitost ochranného vodiče a izolační stavy.',
+      'Revize elektroinstalace je měření a prohlídka, které mají odpovědět na jednu otázku: může tahle instalace bez rizika dělat to, co po ní chcete. Proto při revizi neprocházíme jen rozvaděč, ale i stav vodičů, jištění jednotlivých okruhů, funkci proudových chráničů, spojitost ochranného vodiče a izolační stavy.',
       'Výchozí revizi potřebujete u každé nové instalace a u každé větší změny té stávající: před připojením odběrného místa, ke kolaudaci nebo když si ji vyžádá pojišťovna. Pravidelná revize se opakuje ve lhůtách daných prostředím a typem objektu; u běžného rodinného domu se lhůta počítá jinak než u dílny, garáže nebo pronajímaného bytu. Když si nejste jistí, kdy vám lhůta běží, ozvěte se a projdeme to spolu.',
       'Ke každé revizi dostanete zprávu s jasným závěrem a se seznamem zjištěných závad rozdělených podle vážnosti. U každé závady napíšeme, co znamená a jestli se má řešit hned, nebo počká na nejbližší rekonstrukci. Pokud si opravu chcete nechat udělat od nás, závady rovnou naceníme; pokud ne, zpráva je psaná tak, aby s ní zvládl pracovat kterýkoli jiný elektrikář.',
-      'Revidujeme rodinné domy, byty, bytové domy, provozovny, dílny a hromosvody ve Znojmě, v Moravském Krumlově, Miroslavi, Hrušovanech nad Jevišovkou, Moravských Budějovicích a v obcích mezi nimi. Termín se snažíme dát do několika dnů. Pokud vám hoří kolaudace nebo termín od pojišťovny, řekněte to rovnou při domluvě.',
+      'Revidujeme rodinné domy, byty, bytové domy, provozovny, dílny a hromosvody ve Znojmě, v Moravském Krumlově, Miroslavi, Hrušovanech nad Jevišovkou, Moravských Budějovicích a v obcích mezi nimi. Pokud vám hoří kolaudace nebo termín od pojišťovny, řekněte to rovnou při domluvě.',
     ],
     highlights: [
       {
@@ -103,10 +103,6 @@ export const services: Service[] = [
       {
         title: 'Závady umíme rovnou opravit',
         text: 'Nemusíte shánět druhou firmu. Co revize najde, dokážeme odstranit a doložit.',
-      },
-      {
-        title: 'Termín do několika dnů',
-        text: 'Ke kolaudaci nebo pro pojišťovnu obvykle stíháme v řádu dnů. Řekněte, do kdy to potřebujete.',
       },
     ],
     process: [
@@ -147,15 +143,11 @@ export const services: Service[] = [
     body: [
       'Za spotřebiče, které zaměstnanci používají, odpovídá zaměstnavatel. Týká se to prodlužovacích přívodů, ručního nářadí, varných konvic, počítačů, nabíječek i strojů v dílně, tedy věcí, které si nikdo nespojuje s revizí, dokud je nezačne kontrolovat inspekce nebo dokud se něco nestane.',
       'Revize spotřebiče znamená prohlídku, zkoušku chodu a měření: odpor ochranného vodiče, izolační odpor a únikový proud podle třídy ochrany daného přístroje. Každý zkontrolovaný kus označíme štítkem s datem a termínem další kontroly, takže je na první pohled vidět, co je v pořádku a co je po lhůtě.',
-      'Výstupem je protokol a evidenční seznam se soupisem všech spotřebičů, jejich umístěním, výsledkem a datem příští revize. Seznam si necháváme, takže se před dalším termínem ozveme sami a nemusíte to hlídat. Spotřebiče, které měřením neprojdou, vyřadíme z provozu a napíšeme proč. U části z nich jde jen o poškozený přívod, který se vyplatí vyměnit.',
+      'Výstupem je protokol a evidenční seznam se soupisem všech spotřebičů, jejich umístěním, výsledkem a datem příští revize. Spotřebiče, které měřením neprojdou, vyřadíme z provozu a napíšeme proč. U části z nich jde jen o poškozený přívod, který se vyplatí vyměnit.',
       'Revize děláme přímo u vás na provozovně, obvykle mimo hlavní provoz, aby vás kontrola nezdržela. Jezdíme po Znojmě a okolí do zhruba padesáti kilometrů: Moravský Krumlov, Miroslav, Hrušovany nad Jevišovkou, Pohořelice, Moravské Budějovice. U větších objemů se domluvíme na rozdělení do etap.',
       'Lhůty kontrol se liší podle toho, jak se spotřebič používá. Nářadí v dílně má lhůtu výrazně kratší než kancelářský počítač. Když nám řeknete, co a kde máte, spočítáme lhůty za vás.',
     ],
     highlights: [
-      {
-        title: 'Evidence hlídáme my',
-        text: 'Vedeme seznam vašich spotřebičů a před další lhůtou se ozveme sami.',
-      },
       {
         title: 'Štítek na každém kusu',
         text: 'Datum kontroly a termín další rovnou na spotřebiči. Pro kontrolu i pro vaše lidi.',
@@ -177,10 +169,6 @@ export const services: Service[] = [
       {
         title: 'Označení a protokol',
         text: 'Štítky na spotřebiče, protokol a evidenční seznam do ruky i do mailu.',
-      },
-      {
-        title: 'Připomenutí lhůty',
-        text: 'Před dalším termínem se ozveme, ať vám kontrola nepropadne.',
       },
     ],
     image: {
@@ -204,7 +192,7 @@ export const services: Service[] = [
       'Nejdražší chyby v elektroinstalaci nevzniknou při montáži, ale při rozhodování, které jí předchází. Zásuvka, která chybí za postelí, okruh, na kterém visí indukční deska i trouba, nebo podhled postavený dřív, než se rozmyslelo osvětlení. Všechno se to dá opravit, ale až po odstranění omítky.',
       'Proto nabízíme konzultaci samostatně, i když u nás realizaci neobjednáte. Sejdeme se nad výkresem nebo přímo na hrubé stavbě a projdeme rozmístění zásuvek a vypínačů podle toho, jak v domě budete opravdu žít, počet a dělení okruhů, dimenze a jištění, přípravu pro venkovní odběr, wallbox nebo fotovoltaiku a rozvahu, jestli má ve vašem případě smysl jít do sběrnicového řízení, nebo zůstat u klasiky.',
       'Konzultace se hodí i majitelům starších domů, kteří řeší, jestli stávající instalaci ještě zvládnou dožít, nebo je čas na výměnu. Na to se dá odpovědět jen po prohlídce a odpověď bývá častěji „vyměňte rozvaděč a počkejte“ než „bourejte všechno“.',
-      'Poradenství poskytujeme ve Znojmě a okolních obcích do zhruba padesáti kilometrů. Pokud u nás následně objednáte realizaci, cenu konzultace odečteme z ceny zakázky.',
+      'Poradenství poskytujeme ve Znojmě a okolních obcích do zhruba padesáti kilometrů.',
     ],
     highlights: [
       {
@@ -213,7 +201,7 @@ export const services: Service[] = [
       },
       {
         title: 'I bez objednané realizace',
-        text: 'Konzultaci uděláme samostatně. Pokud si nás pak vyberete, odečteme ji ze zakázky.',
+        text: 'Konzultaci uděláme samostatně, i když realizaci objednáte jinde.',
       },
       {
         title: 'Rovná odpověď',

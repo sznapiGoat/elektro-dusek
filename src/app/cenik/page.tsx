@@ -74,10 +74,6 @@ export default function CenikPage() {
                 Materiál. Účtujeme ho zvlášť a v nabídce uvidíte, co za co
                 platíte.
               </li>
-              <li>
-                Havarijní výjezdy mimo pracovní dobu. Zavolejte a řekneme cenu
-                rovnou do telefonu.
-              </li>
             </ul>
             <p className="mt-6 text-slate">
               Nevíte, do které položky vaše zakázka spadá? Projděte si{' '}

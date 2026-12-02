@@ -4,7 +4,7 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import { Breadcrumbs, type Crumb } from '@/components/breadcrumbs';
 import { ContactForm } from '@/components/contact-form';
 import { JsonLd } from '@/components/json-ld';
-import { Container, PanelLabel, PlaceholderNote } from '@/components/primitives';
+import { Container, PanelLabel } from '@/components/primitives';
 
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 import { serviceAreas, site } from '@/lib/site';
@@ -95,13 +95,6 @@ export default function KontaktPage() {
                     {serviceAreas.join(' · ')} a další obce znojemského okresu.
                   </p>
                 </div>
-
-                <PlaceholderNote>
-                  [PLACEHOLDER: ověřit s klientem] Doplnit fakturační adresu,
-                  IČO, DIČ a otevírací / provozní dobu. Provozní doba je zároveň
-                  potřeba pro pole openingHours ve strukturovaných datech
-                  LocalBusiness, které je zatím vynechané.
-                </PlaceholderNote>
               </div>
             </div>
 

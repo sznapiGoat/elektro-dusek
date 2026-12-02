@@ -1,18 +1,15 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { Breadcrumbs, type Crumb } from '@/components/breadcrumbs';
 import { CTASection } from '@/components/cta-section';
 import { JsonLd } from '@/components/json-ld';
-import {
-  Container,
-  PanelLabel,
-  PlaceholderImage,
-  PlaceholderNote,
-} from '@/components/primitives';
+import { Container, PanelLabel } from '@/components/primitives';
 import { Reveal } from '@/components/reveal';
 import { Testimonials } from '@/components/testimonials';
 import { TESTIMONIALS_ARE_PLACEHOLDER } from '@/content/testimonials';
+import { images } from '@/lib/images';
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 import { serviceAreas, site } from '@/lib/site';
 
@@ -24,7 +21,7 @@ const trail: Crumb[] = [
 export const metadata: Metadata = pageMetadata({
   title: 'O nás: rodinná elektro firma ze Znojma | Elektro Dušek',
   description:
-    'Elektro Dušek je rodinná firma ze Znojma s dlouholetou tradicí v oboru. Elektroinstalace, revize a poradenství pro Znojmo a okolí do 50 km.',
+    'Elektro Dušek je rodinná elektro firma ze Znojma. Elektroinstalace, revize a poradenství pro Znojmo a okolí do 50 km.',
   path: '/o-nas',
 });
 
@@ -50,9 +47,14 @@ export default function ONasPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <PlaceholderImage
-                ratio="aspect-[4/3]"
-                brief="Fotka rodiny nebo majitele, ideálně na stavbě v pracovním, ne portrét v ateliéru. Tohle je na stránce o rodinné firmě nejdůležitější obrázek."
+              {/* A finished job until the client sends a photo of the family */}
+              <Image
+                src={images.openPlan}
+                alt="Otevřený obytný prostor s podhledovým osvětlením a závěsnými svítidly po dokončené elektroinstalaci"
+                priority
+                sizes="(min-width: 1280px) 480px, (min-width: 1024px) 38vw, 100vw"
+                placeholder="blur"
+                className="aspect-[4/3] w-full object-cover"
               />
             </div>
           </div>
@@ -64,7 +66,7 @@ export default function ONasPage() {
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
             <div className="space-y-6 lg:col-span-7">
               <Reveal>
-                <h2 className="text-display-sm">Dlouholetá tradice v oboru</h2>
+                <h2 className="text-display-sm">Elektrikařinu děláme v rodině</h2>
               </Reveal>
 
               {[
@@ -79,17 +81,6 @@ export default function ONasPage() {
                   </p>
                 </Reveal>
               ))}
-
-              <Reveal className="pt-4">
-                <PlaceholderNote>
-                  [PLACEHOLDER: ověřit s klientem] Doplnit konkrétní údaje,
-                  které tuhle stránku prodají: rok založení, počet lidí ve
-                  firmě, jména a role členů rodiny, čísla osvědčení revizních
-                  techniků, certifikace partnerů (např. Loxone) a IČO / DIČ do
-                  patičky. Dokud je nemáme potvrzené, žádná čísla ani
-                  certifikace na webu nejsou.
-                </PlaceholderNote>
-              </Reveal>
             </div>
 
             <aside className="lg:col-span-5">
@@ -157,42 +148,6 @@ export default function ONasPage() {
         </Container>
       </section>
 
-      {/* ------------------------------------------------- Who turns up */}
-      <section className="border-t border-hairline py-20 lg:py-28">
-        <Container>
-          <Reveal className="max-w-2xl">
-            <h2 className="text-display-sm">Kdo k vám přijede</h2>
-            <p className="mt-6 leading-relaxed text-slate">
-              Malá firma znamená, že víte, kdo vám stojí v obýváku. Zakázku
-              vede od prohlídky po předání stejný člověk.
-            </p>
-          </Reveal>
-
-          <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              'Majitel: jméno, role, kolik let v oboru, co má na starosti.',
-              'Revizní technik: jméno, číslo osvědčení a jeho rozsah.',
-              'Další člen týmu: případně vynechat, pokud je firma dvoučlenná.',
-            ].map((brief, i) => (
-              <Reveal as="li" key={i} index={i}>
-                <PlaceholderImage
-                  ratio="aspect-[4/5]"
-                  brief={`Portrét: ${brief}`}
-                />
-              </Reveal>
-            ))}
-          </ul>
-
-          <Reveal className="mt-10 max-w-2xl">
-            <PlaceholderNote>
-              [PLACEHOLDER: chybí podklady] Tahle sekce je pro důvěru
-              nejdůležitější na celém webu a zatím na ni nemáme ani jednu
-              fotku ani jméno. Bez nich ji před spuštěním raději odstraňte,
-              než abyste ji plnili fotkami ze stocku.
-            </PlaceholderNote>
-          </Reveal>
-        </Container>
-      </section>
 
       {/* Placeholder references stay off the page until real ones arrive */}
       {!TESTIMONIALS_ARE_PLACEHOLDER && <Testimonials />}

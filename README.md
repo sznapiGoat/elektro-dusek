@@ -48,9 +48,9 @@ Z něj se odvozují kanonické URL, sitemapa i JSON-LD.
 
 ## Co musí potvrdit klient
 
-Nic z níže uvedeného jsem si nevymýšlel — všechno je v kódu označené jako
-`[PLACEHOLDER]` a vykreslené jako viditelný červený rámeček, takže to nejde
-omylem nasadit.
+Na webu se tyhle údaje zatím vůbec neukazují (dřívější červené rámečky
+`[PLACEHOLDER]` jsou z veřejných stránek pryč, aby šel web poslat jako demo).
+Seznam toho, co doplnit, je jen tady.
 
 | Kde | Co doplnit |
 | --- | --- |
@@ -59,6 +59,7 @@ omylem nasadit.
 | `/revize-spotrebicu` | Konkrétní lhůty kontrol podle skupin spotřebičů. |
 | `/o-nas` | Rok založení, počet lidí, jména členů rodiny, certifikace partnerů, IČO/DIČ. |
 | `/kontakt` | Fakturační adresa, IČO, DIČ, provozní doba. |
+| texty služeb | Sliby, které z webu zmizely, protože je klient nepotvrdil: havarijní výjezdy mimo pracovní dobu, revize „do několika dnů“, hlídání lhůt spotřebičů a připomínání, odečet konzultace z ceny zakázky. Vrátit, jen pokud je klient potvrdí. |
 | `src/lib/seo.ts` | `openingHours` v LocalBusiness — zatím vynechané, protože doba není známá. Doplnit až s reálnými hodinami. |
 | `src/lib/site.ts` | `geo` je střed Znojma, ne přesná adresa firmy. |
 
@@ -102,10 +103,11 @@ Co je vyřešené a co ne:
 
 Chybí a je potřeba dofotit:
 
-- **Fotka rodiny / majitele.** Na `/o-nas` je na to připravené místo označené
-  jako `PlaceholderImage`. U webu, který prodává „rodinnou firmu“, je to
-  nejdůležitější chybějící podklad.
-- Portréty do sekce „Kdo k vám přijede“.
+- **Fotka rodiny / majitele.** Na `/o-nas` je zatím místo ní fotka hotové
+  zakázky. U webu, který prodává „rodinnou firmu“, je to nejdůležitější
+  chybějící podklad.
+- Portréty pro sekci „Kdo k vám přijede“. Sekce je z `/o-nas` odstraněná
+  a vrátí se, až budou fotky a jména (je v historii gitu).
 - Jedna fotka z průběhu revize.
 
 Soupis a popisky jsou v `src/lib/images.ts`.
