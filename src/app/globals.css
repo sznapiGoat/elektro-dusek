@@ -9,7 +9,28 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    /* Every tappable element has its own :active state instead */
+    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
+  }
+
+  /* No 300 ms double-tap wait on controls */
+  a,
+  button,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  /* A long press on a button shouldn't select its label */
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em);
   }
 
   body {
@@ -19,7 +40,7 @@
 
   /* Visible, branded focus ring everywhere — never removed */
   :focus-visible {
-    @apply outline-none ring-2 ring-brick ring-offset-2 ring-offset-cream rounded-sm;
+    @apply outline-none ring-2 ring-brick ring-offset-2 ring-offset-cream;
   }
 
   ::selection {
@@ -27,11 +48,12 @@
   }
 
   h1, h2, h3 {
-    @apply font-display;
+    @apply font-display font-semibold;
     text-wrap: balance;
   }
 
-  p {
+  p,
+  li {
     text-wrap: pretty;
   }
 }
@@ -54,30 +76,16 @@
     );
   }
 
-  .light-line::after {
-    content: '';
-    @apply pointer-events-none absolute inset-x-0 -top-px h-[3px];
-    background-image: linear-gradient(
-      to right,
-      transparent 0%,
-      theme('colors.ember') 18%,
-      theme('colors.ember') 82%,
-      transparent 100%
-    );
-    filter: blur(3px);
-    opacity: 0.55;
-  }
-
   /*
    * Scroll reveal. The JS side only flips data-visible; everything else is
    * CSS, which is what keeps 20+ of these off the main thread.
    */
   .reveal {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(16px);
     transition:
-      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
@@ -86,9 +94,35 @@
     transform: none;
   }
 
+  /*
+   * Hero entrance: heading, lead, call button, 80 ms apart. Runs once on
+   * load and is the only motion above the fold.
+   */
+  .hero-in {
+    animation: hero-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+
+  @media (max-width: 767px) {
+    .hero-in {
+      animation-duration: 0.42s;
+    }
+
+    .reveal {
+      transition-duration: 0.4s;
+    }
+  }
+
   /* Panel label — set like the printed strips on a Loxone distribution board */
   .panel-label {
     @apply font-mono text-label uppercase text-slate;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
 }
 
@@ -101,6 +135,10 @@
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .hero-in {
+    animation: none;
   }
 
   *,

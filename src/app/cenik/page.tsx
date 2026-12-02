@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Breadcrumbs, type Crumb } from '@/components/breadcrumbs';
 import { CTASection } from '@/components/cta-section';
 import { JsonLd } from '@/components/json-ld';
-import { Container, DrawnLightLine, PanelLabel, PlaceholderNote } from '@/components/primitives';
+import { Container, DrawnLightLine, PlaceholderNote } from '@/components/primitives';
 import { PricingTable } from '@/components/pricing-table';
 import { Reveal } from '@/components/reveal';
 import { PRICING_IS_PLACEHOLDER, priceGroups } from '@/content/pricing';
@@ -32,15 +32,14 @@ export default function CenikPage() {
           <Breadcrumbs trail={trail} />
 
           <div className="mt-10 max-w-3xl">
-            <PanelLabel className="text-brick">Ceník</PanelLabel>
-            <h1 className="mt-5 text-display">Kolik to bude stát</h1>
+            <h1 className="text-display">Kolik to bude stát</h1>
             <DrawnLightLine className="mt-8 max-w-md" />
-            <p className="mt-8 text-lg leading-relaxed text-slate">
+            <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-slate">
               Ceník níže je orientační. Konečnou cenu vždy dostanete až po
               prohlídce, protože u elektriky rozhoduje stav objektu — jiná práce
               je natáhnout kabel do sádrokartonu a jiná do metrové kamenné zdi.
             </p>
-            <p className="mt-4 leading-relaxed text-slate">
+            <p className="mt-4 max-w-[46ch] leading-relaxed text-slate">
               Nabídku dáváme písemně a s rozpadem na materiál a práci. Dokud se
               nezmění zadání, platí.
             </p>
@@ -77,10 +76,6 @@ export default function CenikPage() {
                 platíte.
               </li>
               <li>
-                Práce nad padesát kilometrů od Znojma — dopravu domluvíme podle
-                rozsahu zakázky.
-              </li>
-              <li>
                 Havarijní výjezdy mimo pracovní dobu. Zavolejte a řekneme cenu
                 rovnou do telefonu.
               </li>
@@ -105,7 +100,6 @@ export default function CenikPage() {
       </section>
 
       <CTASection
-        eyebrow="Nacenění"
         title="Chcete přesnou cenu, ne odhad?"
         text="Zavolejte nebo pošlete pár fotek a půdorys. Nabídku připravíme s rozpadem na materiál a práci."
       />

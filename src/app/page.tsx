@@ -4,15 +4,17 @@ import Image from 'next/image';
 import { CTASection } from '@/components/cta-section';
 import { Hero } from '@/components/hero';
 import { JsonLd } from '@/components/json-ld';
-import { Container, PanelLabel } from '@/components/primitives';
+import { Container } from '@/components/primitives';
 import { Reveal } from '@/components/reveal';
 import { ServiceAreaMap } from '@/components/service-area-map';
-import { ServiceCard } from '@/components/service-card';
+import { ServiceRow } from '@/components/service-row';
 import { Testimonials } from '@/components/testimonials';
 import { TrustStrip } from '@/components/trust-strip';
 import { services } from '@/content/services';
+import { TESTIMONIALS_ARE_PLACEHOLDER } from '@/content/testimonials';
 import { images } from '@/lib/images';
 import { breadcrumbSchema, localBusinessSchema, pageMetadata } from '@/lib/seo';
+import { home } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Elektrikář Znojmo — elektroinstalace a revize | Elektro Dušek',
@@ -20,6 +22,13 @@ export const metadata: Metadata = pageMetadata({
     'Rodinná elektro firma ze Znojma. Elektroinstalace, revize elektro a revize spotřebičů pro Znojmo a okolí do 50 km. Zavolejte +420 721 172 057.',
   path: '/',
 });
+
+const galleryColumns = ['md:col-span-4', 'md:col-span-5', 'md:col-span-3'];
+const gallerySizes = [
+  '(min-width: 1280px) 380px, (min-width: 768px) 33vw, 100vw',
+  '(min-width: 1280px) 480px, (min-width: 768px) 42vw, 100vw',
+  '(min-width: 1280px) 290px, (min-width: 768px) 25vw, 100vw',
+];
 
 export default function HomePage() {
   return (
@@ -34,84 +43,71 @@ export default function HomePage() {
       <Hero />
 
       {/* ------------------------------------------------------- Services */}
-      <section className="py-20 lg:py-28">
-        <Container>
-          <Reveal className="max-w-2xl">
-            <PanelLabel>Služby</PanelLabel>
-            <h2 className="mt-5 text-display-sm">
-              Čtyři věci, které umíme pořádně
-            </h2>
-            <p className="mt-6 leading-relaxed text-slate">
-              Neděláme všechno. Držíme se elektroinstalací, revizí a poradenství
-              — a v tom se snažíme být lepší než firma, která bere každou práci.
+      <section className="py-16 lg:py-28">
+        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <h2 className="max-w-[18ch] text-display-sm">{home.services.title}</h2>
+            <p className="mt-5 max-w-[46ch] leading-relaxed text-slate">
+              {home.services.lead}
             </p>
           </Reveal>
 
-          <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((service, i) => (
-              <Reveal as="li" key={service.slug} index={i}>
-                <ServiceCard service={service} index={i} />
-              </Reveal>
+          <Reveal as="div" index={1} className="lg:col-span-8">
+            <ul className="border-b border-hairline">
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <ServiceRow service={service} />
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* ------------------------------------------------------ Our work */}
+      <section className="border-t border-hairline py-16 lg:py-28">
+        <Container>
+          <Reveal>
+            <h2 className="max-w-[18ch] text-display-sm">{home.work.title}</h2>
+            <p className="mt-5 max-w-[46ch] leading-relaxed text-slate">
+              {home.work.lead}
+            </p>
+          </Reveal>
+
+          {/*
+            One row at a common height, widths following each photo: the
+            finished board (portrait), the bathroom ceiling, the wardrobe.
+          */}
+          <Reveal className="mt-10 grid gap-6 md:grid-cols-12 lg:mt-14 lg:gap-8">
+            {home.work.shots.map((shot, i) => (
+              <figure key={shot.image} className={galleryColumns[i]}>
+                <div
+                  className={`relative md:aspect-auto md:h-[26rem] lg:h-[32rem] ${
+                    i === 0 ? 'aspect-[4/5]' : 'aspect-[3/2]'
+                  }`}
+                >
+                  <Image
+                    src={images[shot.image]}
+                    alt={shot.alt}
+                    fill
+                    sizes={gallerySizes[i]}
+                    placeholder="blur"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-3 font-mono text-label uppercase text-slate">
+                  {shot.caption}
+                </figcaption>
+              </figure>
             ))}
-          </ul>
+          </Reveal>
         </Container>
       </section>
 
       <TrustStrip />
 
-      {/* ------------------------------------------------------ Our work */}
-      <section className="border-t border-hairline py-20 lg:py-28">
-        <Container>
-          <Reveal className="max-w-2xl">
-            <PanelLabel>Z realizací</PanelLabel>
-            <h2 className="mt-5 text-display-sm">
-              Velká část naší práce je světlo
-            </h2>
-            <p className="mt-6 leading-relaxed text-slate">
-              Lineární profily v podhledech, nasvícené niky, podsvícené stropy.
-              Vypadá to jednoduše až potom — plánuje se to dřív, než se postaví
-              sádrokarton.
-            </p>
-          </Reveal>
-
-          <ul className="mt-14 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                key: 'coveLight' as const,
-                alt: 'Lineární LED profil zapuštěný do stropního podhledu u prosklené stěny obytného prostoru',
-                caption: 'Zapuštěný profil ve stropním podhledu',
-              },
-              {
-                key: 'bathroom' as const,
-                alt: 'Podsvícený strop nad koupelnou s travertinovým obkladem po dokončené elektroinstalaci',
-                caption: 'Podsvícený strop nad koupelnou',
-              },
-              {
-                key: 'hallway' as const,
-                alt: 'Vestavěná skříň s LED osvětlením a zapojenými vypínači v chodbě rodinného domu',
-                caption: 'Osvětlení vestavěného nábytku',
-              },
-            ].map((shot, i) => (
-              <Reveal as="li" key={shot.key} index={i}>
-                <figure>
-                  <Image
-                    src={images[shot.key]}
-                    alt={shot.alt}
-                    sizes="(min-width: 1280px) 390px, (min-width: 768px) 31vw, 100vw"
-                    placeholder="blur"
-                    className="aspect-[3/2] w-full object-cover"
-                  />
-                  <figcaption className="mt-3 font-mono text-label uppercase text-slate">
-                    {shot.caption}
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <Testimonials />
+      {/* Placeholder references stay off the page until real ones arrive */}
+      {!TESTIMONIALS_ARE_PLACEHOLDER && <Testimonials />}
 
       <ServiceAreaMap />
 

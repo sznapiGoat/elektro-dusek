@@ -1,4 +1,3 @@
-import { PanelLabel } from '@/components/primitives';
 import type { PriceGroup } from '@/content/pricing';
 import { cn } from '@/lib/utils';
 
@@ -21,7 +20,7 @@ export function PricingTable({
       <h2 id={`price-${group.id}`} className="text-display-sm">
         {group.title}
       </h2>
-      <p className="mt-4 max-w-prose leading-relaxed text-slate">{group.intro}</p>
+      <p className="mt-4 max-w-[46ch] leading-relaxed text-slate">{group.intro}</p>
 
       {/* Wide tables scroll inside their own container, never the page body */}
       <div className="mt-8 overflow-x-auto">

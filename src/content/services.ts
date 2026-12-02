@@ -5,6 +5,8 @@ export type Service = {
   navLabel: string;
   cardTitle: string;
   cardSummary: string;
+  /* Shown in the homepage service list; only where the client states a price */
+  price?: string;
   /* On-page H1 — keyword + region, matched to the metadata title */
   h1: string;
   eyebrow: string;
@@ -24,6 +26,7 @@ export const services: Service[] = [
     cardTitle: 'Elektroinstalace',
     cardSummary:
       'Kompletní rozvody pro novostavby i rekonstrukce — od tras ve zdi po popsaný rozvaděč.',
+    price: 'podle rozsahu',
     h1: 'Elektroinstalace Znojmo a okolí',
     eyebrow: 'Služba 01',
     metaTitle: 'Elektroinstalace Znojmo | Elektro Dušek',
@@ -81,6 +84,7 @@ export const services: Service[] = [
     cardTitle: 'Revize elektro',
     cardSummary:
       'Výchozí i pravidelné revize elektroinstalace, hromosvodů a rozvaděčů — se srozumitelnou zprávou.',
+    price: 'od 1 150 Kč',
     h1: 'Revize elektroinstalace Znojmo',
     eyebrow: 'Služba 02',
     metaTitle: 'Revize elektroinstalace Znojmo | Elektro Dušek',

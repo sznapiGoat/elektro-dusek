@@ -1,27 +1,28 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, IBM_Plex_Mono, Source_Sans_3 } from 'next/font/google';
+import { Gabarito, IBM_Plex_Mono, Source_Sans_3 } from 'next/font/google';
 
 import './globals.css';
 
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
+import { MobileCallBar } from '@/components/mobile-call-bar';
 import { BASE_URL } from '@/lib/seo';
 import { site } from '@/lib/site';
 
 /*
- * Fraunces carries the warmth the brief asks for without the Playfair look
- * every other trade site uses. Source Sans 3 sets long Czech body copy
- * comfortably, and IBM Plex Mono supplies the panel-label voice.
- * All three ship latin-ext, which Czech diacritics require.
+ * Gabarito is a grotesk with enough character for headings on a trade site
+ * (the Řemeslo style rules out a serif without a reason). Source Sans 3 sets
+ * long Czech body copy comfortably, and IBM Plex Mono supplies the
+ * panel-label voice. All three ship latin-ext, which Czech diacritics require.
  */
 /*
  * Font payload is the single biggest lever on mobile LCP here, so each family
  * ships only what the design actually uses:
- *  - Fraunces without the SOFT/WONK axes (nothing in the CSS varies them)
+ *  - Gabarito as one variable file, no extra axes
  *  - IBM Plex Mono at one weight, unpreloaded — it only sets small labels,
  *    so letting it swap in keeps it out of the critical path
  */
-const display = Fraunces({
+const display = Gabarito({
   subsets: ['latin', 'latin-ext'],
   display: 'swap',
   variable: '--font-display',
@@ -61,7 +62,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  /* Same value as the cream token; viewport metadata can't read Tailwind */
   themeColor: '#F6F2EA',
+  viewportFit: 'cover',
   colorScheme: 'light',
 };
 
@@ -81,7 +84,7 @@ export default function RootLayout({
           <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
       </head>
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
         <a
           href="#obsah"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-cream"
@@ -93,6 +96,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <MobileCallBar />
       </body>
     </html>
   );

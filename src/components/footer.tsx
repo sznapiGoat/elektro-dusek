@@ -12,7 +12,7 @@ const secondaryNav = primaryNav.filter(
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-cream/85">
+    <footer className="border-t border-cream/10 bg-ink text-cream/85">
       <Container>
         <div className="grid gap-12 py-16 md:grid-cols-12 lg:py-20">
           <div className="md:col-span-5">
@@ -25,14 +25,14 @@ export function Footer() {
             <div className="mt-8 space-y-3">
               <a
                 href={`tel:${site.phoneHref}`}
-                className="flex items-center gap-3 text-lg text-cream transition-colors hover:text-ember"
+                className="flex items-center gap-3 text-lg text-cream underline-offset-4 transition-colors duration-150 hover:text-cream hover:underline"
               >
                 <Phone aria-hidden="true" className="size-4 shrink-0" />
                 {site.phone}
               </a>
               <a
                 href={`mailto:${site.email}`}
-                className="flex items-center gap-3 break-all text-cream transition-colors hover:text-ember"
+                className="flex items-center gap-3 break-all text-cream underline-offset-4 transition-colors duration-150 hover:text-cream hover:underline"
               >
                 <Mail aria-hidden="true" className="size-4 shrink-0" />
                 {site.email}
@@ -47,7 +47,7 @@ export function Footer() {
                 <li key={s.slug}>
                   <Link
                     href={`/${s.slug}`}
-                    className="transition-colors hover:text-ember"
+                    className="underline-offset-4 transition-colors duration-150 hover:text-cream hover:underline"
                   >
                     {s.navLabel}
                   </Link>
@@ -63,7 +63,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="transition-colors hover:text-ember"
+                    className="underline-offset-4 transition-colors duration-150 hover:text-cream hover:underline"
                   >
                     {item.label}
                   </Link>

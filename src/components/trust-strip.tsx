@@ -1,50 +1,40 @@
-import { Container, PanelLabel } from '@/components/primitives';
+import { Container } from '@/components/primitives';
 import { Reveal } from '@/components/reveal';
+import { home } from '@/lib/site';
 
 /**
- * Why-us strip. Three claims, each one grounded in something the client can
- * actually demonstrate — no invented awards, counts or years.
+ * Who you are dealing with. Plain statements the client can stand behind —
+ * no invented awards, counts or years. Set as a list beside the heading
+ * rather than as cards, so it reads like a person talking.
+ *
+ * The service area is covered by the map further down, so it isn't
+ * repeated here.
  */
-const pillars = [
-  {
-    label: 'Rodinná firma',
-    title: 'Přijede ten, s kým jste mluvili',
-    text: 'Nejsme dispečink. Zakázku vede stejný člověk od prohlídky po předání a po telefonu vám ho vezme někdo, kdo o vaší stavbě ví.',
-  },
-  {
-    label: 'Řemeslo',
-    title: 'Dlouholetá tradice v oboru',
-    text: 'Elektrikařinu v rodině děláme dlouho a naučili jsme se, že poctivě odvedený rozvaděč se vrátí za deset let, až se v něm bude někdo hrabat.',
-  },
-  {
-    label: 'Dosah',
-    title: 'Znojmo a padesát kilometrů kolem',
-    text: 'Jsme místní. Neúčtujeme si cestu přes půl republiky a když je potřeba přijet ještě jednou, přijedeme.',
-  },
-];
-
 export function TrustStrip() {
-  return (
-    <section className="border-t border-hairline py-20 lg:py-28">
-      <Container>
-        <Reveal>
-          <PanelLabel>Proč my</PanelLabel>
-          <h2 className="mt-5 max-w-2xl text-display-sm">
-            Malá firma, ve které víte, kdo vám sahá na elektriku
-          </h2>
-        </Reveal>
+  const { title, points } = home.about;
 
-        <ul className="mt-14 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
-          {pillars.map((pillar, i) => (
-            <Reveal as="li" key={pillar.label} index={i} className="bg-cream p-8 lg:p-10">
-              <PanelLabel className="text-brick">{pillar.label}</PanelLabel>
-              <h3 className="mt-5 font-display text-xl leading-snug">
-                {pillar.title}
-              </h3>
-              <p className="mt-4 leading-relaxed text-slate">{pillar.text}</p>
-            </Reveal>
-          ))}
-        </ul>
+  return (
+    <section className="border-t border-hairline py-16 lg:py-28">
+      <Container>
+        <Reveal className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <h2 className="max-w-[18ch] text-display-sm lg:col-span-5">{title}</h2>
+
+          <dl className="lg:col-span-7">
+            {points.map((point) => (
+              <div
+                key={point.title}
+                className="border-t border-hairline py-7 first:border-t-0 first:pt-0 lg:first:pt-1"
+              >
+                <dt className="font-display text-xl font-semibold leading-snug">
+                  {point.title}
+                </dt>
+                <dd className="mt-3 max-w-[46ch] leading-relaxed text-slate">
+                  {point.text}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </Container>
     </section>
   );

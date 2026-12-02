@@ -54,7 +54,7 @@ omylem nasadit.
 
 | Kde | Co doplnit |
 | --- | --- |
-| `src/content/pricing.ts` | **Všechny ceny.** Celý ceník je zástupný (`000 Kč`). Buď doplnit reálné sazby, nebo stránku nahradit textem „ceny na vyžádání“. |
+| `src/content/pricing.ts` | Ceník je doplněný podle klienta (revize od 1 150 Kč, měření 1 150 Kč, výměna prvků 500 Kč/hod, doprava 10,5 Kč/km). Chybí ceny revizí spotřebičů a poradenství. |
 | `/revize-elektro` | Jméno revizního technika, číslo a rozsah osvědčení (E1/A, E2/A…). |
 | `/revize-spotrebicu` | Konkrétní lhůty kontrol podle skupin spotřebičů. |
 | `/o-nas` | Rok založení, počet lidí, jména členů rodiny, certifikace partnerů, IČO/DIČ. |
@@ -134,7 +134,7 @@ skutečné odesílání, stačí v `handleSubmit` vyměnit `window.location.href
 Paleta navazuje na stávající web (krémový podklad, tmavý text), akcentní
 červená `#BE3A22` je ale vzatá z reálného polepu firemní dodávky, ne z generické
 terakoty. Signaturním prvkem je **světelná linka** (`.light-line`
-v `globals.css`) — tenká teplá čára s jemným glow, která odděluje sekce,
+v `globals.css`) — tenká teplá čára (bez glow — styl Řemeslo nepoužívá stíny), která odděluje sekce,
 podtrhává aktivní položku v navigaci a označuje hover na kartách. Vychází
 z toho, co klient reálně montuje: lineární LED profily v podhledech.
 
@@ -182,7 +182,7 @@ npx vercel --prod
 
 Pozn.: nasazeno na produkci záměrně — preview deploye jsou na tomhle účtu za
 Vercel SSO, takže by je klient neotevřel. Produkce je veřejná a indexovatelná,
-takže **placeholder ceník a neskutečné reference jsou veřejně vidět**. Než se
+takže **zástupné reference na `/o-nas` jsou veřejně vidět** (na homepage jsou skryté, dokud nepřijdou skutečné). Než se
 web pustí na reálnou doménu, je potřeba vyřešit tabulku výše.
 
 `site.url` v `src/lib/site.ts` řídí kanonické URL, sitemapu i JSON-LD — při

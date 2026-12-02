@@ -23,6 +23,59 @@ export const site = {
   serviceRadiusKm: 50,
 } as const;
 
+/**
+ * Homepage copy. The hero photo is a static import (see @/lib/images), so
+ * next/image reads its real pixel size from the file itself.
+ */
+export const hero = {
+  title: 'Elektrikář ve Znojmě a okolí',
+  lead: `Elektroinstalace, revize elektro a revize spotřebičů. Jezdíme do ${site.serviceRadiusKm} km od Znojma.`,
+  image: 'coveLight',
+  alt: 'Lineární LED profil zapuštěný do stropního podhledu u prosklené stěny obytného prostoru',
+} as const;
+
+export const home = {
+  services: {
+    title: 'Čtyři věci, které umíme pořádně',
+    lead: 'Neděláme všechno. Držíme se elektroinstalací, revizí a poradenství — a v tom se snažíme být lepší než firma, která bere každou práci.',
+  },
+  about: {
+    title: 'Malá firma, ve které víte, kdo vám sahá na elektriku',
+    points: [
+      {
+        title: 'Přijede ten, s kým jste mluvili',
+        text: 'Nejsme dispečink. Zakázku vede stejný člověk od prohlídky po předání a po telefonu vám ho vezme někdo, kdo o vaší stavbě ví.',
+      },
+      {
+        title: 'Elektrikařinu děláme v rodině',
+        text: 'Děláme ji dlouho a naučili jsme se, že poctivě odvedený rozvaděč se vrátí za deset let, až se v něm bude někdo hrabat.',
+      },
+    ],
+  },
+  work: {
+    title: 'Velká část naší práce je světlo',
+    lead: 'Lineární profily v podhledech, nasvícené niky, podsvícené stropy. Vypadá to jednoduše až potom — plánuje se to dřív, než se postaví sádrokarton.',
+    /* First shot is the tall one in the gallery */
+    shots: [
+      {
+        image: 'panel',
+        alt: 'Domovní rozvaděč zapojený firmou Elektro Dušek — popsané jističe, proudové chrániče a moduly sběrnicového systému Loxone',
+        caption: 'Rozvaděč rodinného domu, každý okruh popsaný',
+      },
+      {
+        image: 'bathroom',
+        alt: 'Podsvícený strop nad koupelnou s travertinovým obkladem po dokončené elektroinstalaci',
+        caption: 'Podsvícený strop nad koupelnou',
+      },
+      {
+        image: 'hallway',
+        alt: 'Vestavěná skříň s LED osvětlením a zapojenými vypínači v chodbě rodinného domu',
+        caption: 'Osvětlení vestavěného nábytku',
+      },
+    ],
+  },
+} as const;
+
 /** Towns inside the ~50 km service radius, used for areaServed and body copy. */
 export const serviceAreas = [
   'Znojmo',

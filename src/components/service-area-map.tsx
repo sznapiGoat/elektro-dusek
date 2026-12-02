@@ -1,5 +1,6 @@
-import { Container, PanelLabel } from '@/components/primitives';
+import { Container } from '@/components/primitives';
 import { Reveal } from '@/components/reveal';
+import { transportRate } from '@/content/pricing';
 import {
   borderNote,
   CX,
@@ -29,24 +30,22 @@ export function ServiceAreaMap() {
   const placed = layoutTowns();
 
   return (
-    <section className="border-t border-hairline bg-surface py-20 lg:py-28">
+    <section className="border-t border-hairline bg-surface py-16 lg:py-28">
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
-            <PanelLabel>Kam jezdíme</PanelLabel>
-            <h2 className="mt-5 text-display-sm">
+            <h2 className="max-w-[18ch] text-display-sm">
               Znojmo a okolí do {site.serviceRadiusKm} kilometrů
             </h2>
-            <p className="mt-6 max-w-prose leading-relaxed text-slate">
+            <p className="mt-5 max-w-[46ch] leading-relaxed text-slate">
               Sídlíme ve Znojmě a běžně obsluhujeme celý znojemský okres a kus
-              toho sousedního. Do padesáti kilometrů jezdíme bez příplatku za
-              dopravu — dál po domluvě, podle rozsahu zakázky.
+              toho sousedního. Dopravu účtujeme {transportRate} za kilometr.
             </p>
-            <p className="mt-4 max-w-prose leading-relaxed text-slate">
+            <p className="mt-4 max-w-[46ch] leading-relaxed text-slate">
               Znojmo leží kousek od rakouských hranic, takže obce, kam jezdíme,
               jsou hlavně severně a východně od města.
             </p>
-            <p className="mt-4 max-w-prose leading-relaxed text-slate">
+            <p className="mt-4 max-w-[46ch] leading-relaxed text-slate">
               Nevíte, jestli k vám dojedeme? Zavolejte a řekněte obec. Odpovíme
               hned, ne za dva dny.
             </p>
@@ -77,7 +76,7 @@ export function ServiceAreaMap() {
                     cy={CY}
                     r={(km / 50) * RADIUS}
                     fill="none"
-                    stroke="#E4DDD0"
+                    className="stroke-hairline"
                     strokeWidth={1}
                     strokeDasharray={km === 50 ? undefined : '3 5'}
                   />
@@ -91,7 +90,7 @@ export function ServiceAreaMap() {
                     y1={CY}
                     x2={town.x}
                     y2={town.y}
-                    stroke="#E4DDD0"
+                    className="stroke-hairline"
                     strokeWidth={1}
                   />
                 ))}
@@ -121,10 +120,9 @@ export function ServiceAreaMap() {
                       textAnchor="middle"
                       fontSize={10}
                       letterSpacing="0.08em"
-                      stroke="#FFFDF8"
                       strokeWidth={3.5}
                       paintOrder="stroke"
-                      className="fill-slate font-mono"
+                      className="stroke-surface fill-slate font-mono"
                     >
                       {km} KM
                     </text>
@@ -139,20 +137,19 @@ export function ServiceAreaMap() {
                         y1={town.y}
                         x2={town.anchor === 'start' ? town.labelX - 5 : town.labelX + 5}
                         y2={town.labelY - 3.5}
-                        stroke="#D8CEBC"
+                        className="stroke-slate/30"
                         strokeWidth={1}
                       />
                     )}
-                    <circle cx={town.x} cy={town.y} r={3} fill="#BE3A22" />
+                    <circle cx={town.x} cy={town.y} r={3} className="fill-brick" />
                     <text
                       x={town.labelX}
                       y={town.labelY}
                       textAnchor={town.anchor}
                       fontSize={11.5}
-                      stroke="#FFFDF8"
                       strokeWidth={3}
                       paintOrder="stroke"
-                      className="fill-slate"
+                      className="stroke-surface fill-slate"
                     >
                       {town.name}
                     </text>
@@ -165,21 +162,20 @@ export function ServiceAreaMap() {
                   cy={CY}
                   r={15}
                   fill="none"
-                  stroke="#BE3A22"
+                  className="stroke-brick"
                   strokeWidth={1}
                   opacity={0.35}
                 />
-                <circle cx={CX} cy={CY} r={8} fill="#BE3A22" />
+                <circle cx={CX} cy={CY} r={8} className="fill-brick" />
                 <text
                   x={CX}
                   y={CY - 24}
                   textAnchor="middle"
                   fontSize={14}
                   fontWeight={700}
-                  stroke="#FFFDF8"
                   strokeWidth={4}
                   paintOrder="stroke"
-                  className="fill-ink"
+                  className="stroke-surface fill-ink"
                 >
                   Znojmo
                 </text>

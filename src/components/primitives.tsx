@@ -104,7 +104,7 @@ export function PlaceholderImage({
  */
 export function PlaceholderNote({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex gap-3 rounded-sm border border-dashed border-brick/45 bg-brick-tint/60 px-4 py-3 font-mono text-xs leading-relaxed text-brick-dark">
+    <p className="flex gap-3 border border-dashed border-brick/45 bg-brick-tint/60 px-4 py-3 font-mono text-xs leading-relaxed text-brick-dark">
       <span aria-hidden="true" className="select-none">
         ⚑
       </span>

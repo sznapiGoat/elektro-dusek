@@ -1,92 +1,57 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { Phone } from 'lucide-react';
 
-import { Container, DrawnLightLine, PanelLabel } from '@/components/primitives';
-
+import { Container } from '@/components/primitives';
 import { Button } from '@/components/ui/button';
 import { images } from '@/lib/images';
-import { site } from '@/lib/site';
+import { hero, site } from '@/lib/site';
 
 /**
- * The hero's thesis is the distribution board.
+ * One of the client's own photos across the full width, a scrim for the
+ * text, the trade + town in the H1 and the phone number. Nothing else —
+ * the visitor came to find out whether we work near them and to call.
  *
- * Most electrician sites open with a van or a smiling tradesman. The most
- * characteristic thing in this client's world is the inside of a panel they
- * built: every breaker labelled, every module in line. That photo is the
- * proof of craft, so it leads.
+ * The call button carries id="hero-call" so the mobile call bar can stay
+ * out of the way while this one is on screen.
  */
 export function Hero() {
   return (
-    <section className="border-b border-hairline">
-      <Container>
-        <div className="grid gap-12 pb-16 pt-12 lg:grid-cols-12 lg:gap-16 lg:pb-24 lg:pt-20">
-          <div className="lg:col-span-6 lg:pt-6">
-            <PanelLabel className="text-brick">
-              Znojmo · Rodinná firma
-            </PanelLabel>
+    <section className="relative isolate flex min-h-[calc(100svh-8rem)] items-end overflow-hidden bg-ink md:min-h-[min(calc(100svh-5rem),52rem)]">
+      <Image
+        src={images[hero.image]}
+        alt={hero.alt}
+        fill
+        priority
+        sizes="100vw"
+        placeholder="blur"
+        className="-z-20 object-cover object-[62%_50%] md:object-[60%_65%]"
+      />
+      {/* Scrim: from the bottom on phones, from the text side on wide screens */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/60 to-ink/20 md:bg-gradient-to-r md:from-ink/85 md:via-ink/50 md:to-ink/0"
+      />
 
-            {/* Carries the primary local keyword without reading like a keyword */}
-            <h1 className="mt-6 text-display-lg">
-              Elektrikář ze Znojma,
-              <br />
-              kterého nebudete
-              <br />
-              <span className="text-brick">řešit dvakrát.</span>
-            </h1>
-
-            <DrawnLightLine className="mt-10 max-w-sm" />
-
-            <p className="mt-10 max-w-prose text-lg leading-relaxed text-slate">
-              Elektroinstalace, revize elektro a revize spotřebičů ve Znojmě a
-              okolí do {site.serviceRadiusKm} km. Děláme kompletní rozvody,
-              rozvaděče a světlo — a necháváme po sobě dokumentaci, ve které se
-              vyznáte.
-            </p>
-
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <a href={`tel:${site.phoneHref}`}>
-                  <Phone aria-hidden="true" />
-                  {site.phone}
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/kontakt">Nezávazná poptávka</Link>
-              </Button>
-            </div>
-
-            <dl className="mt-14 grid max-w-lg grid-cols-3 gap-px border border-hairline bg-hairline">
-              {[
-                { term: 'Působíme', desc: 'Znojmo + 50 km' },
-                { term: 'Firma', desc: 'Rodinná, bez subdodávek' },
-                { term: 'Revize', desc: 'Zpráva srozumitelně' },
-              ].map((item) => (
-                <div key={item.term} className="bg-cream px-4 py-5">
-                  <dt className="panel-label">{item.term}</dt>
-                  <dd className="mt-2 text-sm leading-snug text-ink">
-                    {item.desc}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="lg:col-span-6">
-            <figure className="relative">
-              <Image
-                src={images.panel}
-                alt="Domovní rozvaděč zapojený firmou Elektro Dušek — popsané jističe, proudové chrániče a moduly sběrnicového systému Loxone"
-                priority
-                sizes="(min-width: 1280px) 560px, (min-width: 1024px) 44vw, 100vw"
-                placeholder="blur"
-                className="aspect-[4/5] w-full object-cover"
-              />
-              <figcaption className="mt-4 max-w-sm font-mono text-label uppercase leading-relaxed text-slate">
-                Rozvaděč rodinného domu · každý okruh popsaný
-              </figcaption>
-            </figure>
-          </div>
+      <Container className="pb-12 pt-28 md:pb-20 lg:pb-24">
+        <h1 className="hero-in max-w-[18ch] text-display-lg text-cream">
+          {hero.title}
+        </h1>
+        <p
+          className="hero-in mt-5 max-w-[46ch] text-lg leading-relaxed text-cream/90"
+          style={{ '--hero-delay': '80ms' } as React.CSSProperties}
+        >
+          {hero.lead}
+        </p>
+        <div
+          className="hero-in mt-8 md:mt-10"
+          style={{ '--hero-delay': '160ms' } as React.CSSProperties}
+        >
+          <Button asChild size="xl" className="w-full sm:w-auto">
+            <a id="hero-call" href={`tel:${site.phoneHref}`}>
+              <Phone aria-hidden="true" />
+              {site.phone}
+            </a>
+          </Button>
         </div>
       </Container>
     </section>

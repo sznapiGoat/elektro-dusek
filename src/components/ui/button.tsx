@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-[background-color,color,border-color,transform] duration-200 disabled:pointer-events-none disabled:opacity-50 active:translate-y-px [&_svg]:size-4 [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-[background-color,color,border-color,transform] duration-150 disabled:pointer-events-none disabled:opacity-50 active:translate-y-px [&_svg]:size-4 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -17,9 +17,11 @@ const buttonVariants = cva(
           'border border-cream/30 bg-transparent text-cream hover:bg-cream hover:text-ink',
       },
       size: {
-        sm: 'h-9 rounded-sm px-3.5 text-sm',
-        md: 'h-11 rounded-sm px-5 text-[0.95rem]',
-        lg: 'h-13 rounded-sm px-7 text-base',
+        sm: 'h-9 px-3.5 text-sm',
+        md: 'h-11 px-5 text-[0.95rem]',
+        lg: 'h-13 px-7 text-base',
+        /* The phone number in the hero — big enough to hit with a thumb */
+        xl: 'h-14 px-8 text-lg font-semibold tabular-nums [&_svg]:size-5',
       },
     },
     defaultVariants: { variant: 'primary', size: 'md' },

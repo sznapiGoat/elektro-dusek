@@ -29,7 +29,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-cream/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-hairline bg-cream">
       <Container>
         <div className="flex h-16 items-center justify-between gap-4 lg:h-20">
           <Link href="/" className="flex shrink-0 items-center">
@@ -52,13 +52,10 @@ export function Header() {
                       )}
                     >
                       {item.label}
-                      {/* Active state is the light line, same device as the dividers */}
                       {active && (
                         <span
                           aria-hidden="true"
-                          /* w-auto so the inset pair sets the width, not the
-                             w-full baked into .light-line */
-                          className="light-line absolute inset-x-3 bottom-0.5 w-auto"
+                          className="absolute inset-x-3 bottom-0.5 h-0.5 bg-brick"
                         />
                       )}
                     </Link>
@@ -69,22 +66,11 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            {/* Phone CTA stays visible at every breakpoint — it is the primary conversion */}
-            <Button asChild size="sm" className="hidden sm:inline-flex">
+            {/* Below md the number lives in the bottom call bar instead */}
+            <Button asChild size="sm" className="hidden md:inline-flex">
               <a href={`tel:${site.phoneHref}`}>
                 <Phone aria-hidden="true" />
                 {site.phone}
-              </a>
-            </Button>
-            <Button
-              asChild
-              size="sm"
-              aria-label={`Zavolat na ${site.phone}`}
-              className="sm:hidden"
-            >
-              <a href={`tel:${site.phoneHref}`}>
-                <Phone aria-hidden="true" />
-                Zavolat
               </a>
             </Button>
 
@@ -93,7 +79,7 @@ export function Header() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-nav"
-              className="-mr-2 inline-flex size-10 items-center justify-center rounded-sm text-ink xl:hidden"
+              className="-mr-2 inline-flex size-11 items-center justify-center text-ink xl:hidden"
             >
               <span className="sr-only">
                 {open ? 'Zavřít menu' : 'Otevřít menu'}

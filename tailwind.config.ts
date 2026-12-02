@@ -2,6 +2,8 @@ import type { Config } from 'tailwindcss';
 
 const config: Config = {
   darkMode: ['class'],
+  /* Touch screens fake :hover on tap and leave it stuck — hover only for mice */
+  future: { hoverOnlyWhenSupported: true },
   content: ['./src/**/*.{ts,tsx,mdx}'],
   theme: {
     extend: {
@@ -23,7 +25,7 @@ const config: Config = {
         hairline: '#E4DDD0',
       },
       fontFamily: {
-        display: ['var(--font-display)', 'Georgia', 'serif'],
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },

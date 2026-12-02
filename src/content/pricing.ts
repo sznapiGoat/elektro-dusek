@@ -1,9 +1,8 @@
 /**
- * PLACEHOLDER PRICING.
- *
- * Every `price` value below is invented structure, not a real client rate.
- * Nothing here may go to production until the client supplies real numbers.
- * The shape (group → row → unit → price) is what matters; swap the values.
+ * Client price list, taken from the client's own ceník (December 2026).
+ * Only items with a stated price are listed — revize spotřebičů and
+ * poradenství have no published rate yet, so they are left out rather than
+ * guessed. Montáž elektroinstalace is priced per job after a site visit.
  */
 
 export type PriceRow = {
@@ -20,57 +19,28 @@ export type PriceGroup = {
   rows: PriceRow[];
 };
 
-export const PRICING_IS_PLACEHOLDER = true;
+export const PRICING_IS_PLACEHOLDER = false;
+
+/** Per-kilometre transport rate, also quoted next to the service-area map. */
+export const transportRate = '10,5 Kč';
 
 export const priceGroups: PriceGroup[] = [
   {
-    id: 'elektroinstalace',
-    title: 'Elektroinstalace',
+    id: 'prace',
+    title: 'Práce',
     intro:
-      'Montážní práce bez materiálu. U větších zakázek počítáme cenu za celek, ne za kus.',
+      'Montáž elektroinstalace naceňujeme podle náročnosti a rozsahu. Cena revize záleží na velikosti objektu.',
     rows: [
-      { label: 'Hodinová sazba elektrikáře', unit: 'hod', price: '000 Kč' },
-      { label: 'Zásuvka nebo vypínač', note: 'včetně krabice a zapojení', unit: 'ks', price: '000 Kč' },
-      { label: 'Nový světelný okruh', unit: 'ks', price: '000 Kč' },
-      { label: 'Drážkování do zdiva', unit: 'bm', price: '000 Kč' },
-      { label: 'Osazení a zapojení rozvaděče', note: 'podle počtu okruhů', unit: 'od', price: '0 000 Kč' },
-      { label: 'Montáž LED profilu do podhledu', unit: 'bm', price: '000 Kč' },
+      { label: 'Revize elektroinstalace', note: 'podle rozsahu', unit: 'od', price: '1 150 Kč' },
+      { label: 'Měření a zkoušení elektrických zařízení', unit: '—', price: '1 150 Kč' },
+      { label: 'Výměna elektroinstalačních prvků', unit: 'hod', price: '500 Kč' },
+      { label: 'Montáž elektroinstalace', unit: '—', price: 'podle rozsahu' },
     ],
   },
   {
-    id: 'revize',
-    title: 'Revize elektroinstalace',
-    intro:
-      'Cena zahrnuje prohlídku, měření a vystavení revizní zprávy v tištěné i elektronické podobě.',
-    rows: [
-      { label: 'Výchozí revize — byt', unit: 'od', price: '0 000 Kč' },
-      { label: 'Výchozí revize — rodinný dům', unit: 'od', price: '0 000 Kč' },
-      { label: 'Pravidelná revize — rodinný dům', unit: 'od', price: '0 000 Kč' },
-      { label: 'Revize rozvaděče', unit: 'ks', price: '000 Kč' },
-      { label: 'Revize hromosvodu', note: 'podle počtu svodů', unit: 'od', price: '0 000 Kč' },
-    ],
-  },
-  {
-    id: 'spotrebice',
-    title: 'Revize spotřebičů a nářadí',
-    intro:
-      'Cena za kus klesá s objemem. U provozoven nad padesát spotřebičů nacenujeme individuálně.',
-    rows: [
-      { label: 'Spotřebič třídy I nebo II', unit: 'ks', price: '00 Kč' },
-      { label: 'Prodlužovací přívod', unit: 'ks', price: '00 Kč' },
-      { label: 'Ruční nářadí', unit: 'ks', price: '00 Kč' },
-      { label: 'Vystavení protokolu a evidence', unit: 'zakázka', price: '000 Kč' },
-    ],
-  },
-  {
-    id: 'poradenstvi',
-    title: 'Poradenství',
-    intro:
-      'Konzultaci odečítáme z ceny zakázky, pokud u nás následně objednáte realizaci.',
-    rows: [
-      { label: 'Konzultace na stavbě', note: 'do 2 hodin', unit: 'schůzka', price: '000 Kč' },
-      { label: 'Konzultace nad projektem', unit: 'hod', price: '000 Kč' },
-      { label: 'Doprava do 50 km od Znojma', unit: '—', price: 'zdarma' },
-    ],
+    id: 'doprava',
+    title: 'Doprava',
+    intro: 'Musíme se k vám dostat a přivézt všechno, co je k zakázce potřeba.',
+    rows: [{ label: 'Doprava', unit: 'km', price: transportRate }],
   },
 ];
