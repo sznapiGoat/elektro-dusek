@@ -33,13 +33,13 @@ export function PricingTable({
           </caption>
           <thead>
             <tr className="border-b border-ink/20">
-              <th scope="col" className="py-3 pr-4 font-mono text-label uppercase text-slate">
+              <th scope="col" className="py-3 pr-4 text-sm font-semibold text-slate">
                 Práce
               </th>
-              <th scope="col" className="w-24 py-3 pr-4 font-mono text-label uppercase text-slate">
+              <th scope="col" className="w-24 py-3 pr-4 text-sm font-semibold text-slate">
                 Jednotka
               </th>
-              <th scope="col" className="w-40 py-3 text-right font-mono text-label uppercase text-slate">
+              <th scope="col" className="w-40 py-3 text-right text-sm font-semibold text-slate">
                 Cena
               </th>
             </tr>
@@ -60,7 +60,7 @@ export function PricingTable({
                     /* Dashed underline marks the figure as provisional —
                        a lighter tint would fail contrast at this size */
                     isPlaceholder
-                      ? 'font-mono text-brick underline decoration-brick/40 decoration-dashed underline-offset-4'
+                      ? 'text-brick underline decoration-brick/40 decoration-dashed underline-offset-4'
                       : 'font-medium text-ink',
                   )}
                 >

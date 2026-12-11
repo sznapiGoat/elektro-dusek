@@ -83,8 +83,7 @@ export default function ONasPage() {
             <aside className="lg:col-span-5">
               <div className="lg:sticky lg:top-28 space-y-8">
                 <div className="border border-hairline bg-surface p-8">
-                  <PanelLabel>Kde nás najdete</PanelLabel>
-                  <dl className="mt-6 space-y-5">
+                  <dl className="space-y-5">
                     <div>
                       <dt className="text-sm text-slate">Sídlo</dt>
                       <dd className="mt-1 font-display text-lg">

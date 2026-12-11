@@ -21,7 +21,7 @@ export function ServiceRow({ service }: { service: Service }) {
         {service.cardTitle}
       </h3>
       <p className="max-w-[46ch] leading-relaxed text-slate">{service.cardSummary}</p>
-      <p className="font-mono text-sm tabular-nums text-ink empty:hidden sm:text-right sm:empty:block">
+      <p className="font-medium tabular-nums text-ink empty:hidden sm:text-right sm:empty:block">
         {service.price}
       </p>
       <ArrowRight

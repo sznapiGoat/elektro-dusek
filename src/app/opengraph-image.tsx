@@ -29,14 +29,11 @@ export default function OpengraphImage() {
         <div
           style={{
             display: 'flex',
-            fontFamily: 'monospace',
-            fontSize: 22,
-            letterSpacing: '0.16em',
-            textTransform: 'uppercase',
+            fontSize: 28,
             color: '#565D66',
           }}
         >
-          Znojmo · Rodinná firma
+          Rodinná firma ze Znojma
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>

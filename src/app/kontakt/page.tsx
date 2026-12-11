@@ -48,9 +48,7 @@ export default function KontaktPage() {
             <div className="order-1 lg:order-2 lg:col-span-5">
               <div className="lg:sticky lg:top-28 space-y-8">
                 <div className="border border-hairline bg-surface p-8">
-                  <PanelLabel>Přímý kontakt</PanelLabel>
-
-                  <ul className="mt-6 space-y-6">
+                  <ul className="space-y-6">
                     <li className="flex gap-4">
                       <Phone aria-hidden="true" className="mt-1 size-5 shrink-0 text-brick" />
                       <div>

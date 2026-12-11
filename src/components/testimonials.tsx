@@ -56,7 +56,7 @@ export function Testimonials() {
               <footer className="mt-8">
                 <hr aria-hidden="true" className="mb-5 border-hairline" />
                 <p className="font-display text-lg leading-snug">{t.author}</p>
-                <p className="mt-1 font-mono text-label uppercase text-slate">
+                <p className="mt-1 text-sm text-slate">
                   {t.place} · {t.job}
                 </p>
               </footer>

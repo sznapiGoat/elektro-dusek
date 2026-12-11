@@ -11,7 +11,7 @@ export type Crumb = { name: string; path: string };
 export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
   return (
     <nav aria-label="Drobečková navigace">
-      <ol className="flex flex-wrap items-center gap-1.5 font-mono text-label uppercase text-slate">
+      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-slate">
         {trail.map((crumb, i) => {
           const last = i === trail.length - 1;
           return (
@@ -22,10 +22,10 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
                 </span>
               ) : (
                 <>
-                  <Link href={crumb.path} className="transition-colors hover:text-brick">
+                  <Link href={crumb.path} className="transition-colors duration-150 hover:text-brick">
                     {crumb.name}
                   </Link>
-                  <ChevronRight aria-hidden="true" className="size-3 text-slate/40" />
+                  <ChevronRight aria-hidden="true" className="size-3.5 text-slate/50" />
                 </>
               )}
             </li>

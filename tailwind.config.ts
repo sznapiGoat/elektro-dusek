@@ -30,14 +30,12 @@ const config: Config = {
       fontFamily: {
         display: ['var(--font-display)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       fontSize: {
         /* Deliberate scale: tight, editorial, with a big jump at display sizes */
-        'label': ['0.6875rem', { lineHeight: '1', letterSpacing: '0.14em' }],
-        'display-sm': ['clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem)', { lineHeight: '1.12', letterSpacing: '-0.02em' }],
-        'display': ['clamp(2.25rem, 1.3rem + 4vw, 4rem)', { lineHeight: '1.06', letterSpacing: '-0.025em' }],
-        'display-lg': ['clamp(2.75rem, 1.4rem + 5.6vw, 5.25rem)', { lineHeight: '1.02', letterSpacing: '-0.03em' }],
+        'display-sm': ['clamp(2rem, 1.4rem + 2.4vw, 2.75rem)', { lineHeight: '1.08', letterSpacing: '-0.01em' }],
+        'display': ['clamp(2.5rem, 1.4rem + 4.4vw, 4.5rem)', { lineHeight: '1.02', letterSpacing: '-0.015em' }],
+        'display-lg': ['clamp(3rem, 1.5rem + 6vw, 5.75rem)', { lineHeight: '0.98', letterSpacing: '-0.02em' }],
       },
       spacing: {
         13: '3.25rem',

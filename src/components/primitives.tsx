@@ -16,8 +16,8 @@ export function Container({
 }
 
 /**
- * Small mono label, set like the printed strips on a distribution board.
- * Renders as a <p> by default so it never competes with the heading outline.
+ * Small label in the body face. Renders as a <p> by default so it never
+ * competes with the heading outline.
  */
 export function PanelLabel({
   className,
@@ -30,8 +30,8 @@ export function PanelLabel({
     <Tag
       className={cn(
         'panel-label',
-        /* Reset the display face when the label doubles as a real heading */
-        (Tag === 'h2' || Tag === 'h3') && 'font-mono font-normal',
+        /* Keep the body face when the label doubles as a real heading */
+        (Tag === 'h2' || Tag === 'h3') && 'font-sans',
         className,
       )}
       {...props}
@@ -64,10 +64,10 @@ export function PlaceholderImage({
         className,
       )}
     >
-      <span aria-hidden="true" className="font-mono text-2xl text-brick/50">
+      <span aria-hidden="true" className="text-2xl text-brick/50">
         ▢
       </span>
-      <span className="font-mono text-label uppercase text-brick-dark">
+      <span className="text-sm font-semibold text-brick-dark">
         Chybí fotografie
       </span>
       <span className="max-w-[32ch] text-sm leading-relaxed text-brick-dark/90">
@@ -83,7 +83,7 @@ export function PlaceholderImage({
  */
 export function PlaceholderNote({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex gap-3 border border-dashed border-brick/45 bg-brick-tint/60 px-4 py-3 font-mono text-xs leading-relaxed text-brick-dark">
+    <p className="flex gap-3 border border-dashed border-brick/45 bg-brick-tint/60 px-4 py-3 text-sm leading-relaxed text-brick-dark">
       <span aria-hidden="true" className="select-none">
         ⚑
       </span>

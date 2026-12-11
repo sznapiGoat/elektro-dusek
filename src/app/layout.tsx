@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Gabarito, IBM_Plex_Mono, Source_Sans_3 } from 'next/font/google';
+import { Barlow, Barlow_Semi_Condensed } from 'next/font/google';
 
 import './globals.css';
 
@@ -10,36 +10,26 @@ import { BASE_URL } from '@/lib/seo';
 import { site } from '@/lib/site';
 
 /*
- * Gabarito is a grotesk with enough character for headings on a trade site
- * (the Řemeslo style rules out a serif without a reason). Source Sans 3 sets
- * long Czech body copy comfortably, and IBM Plex Mono supplies the
- * panel-label voice. All three ship latin-ext, which Czech diacritics require.
+ * Barlow is drawn after DIN, the lettering of German standards, device
+ * labels and road signs, which is the world an electrician works in. The
+ * semi-condensed cut sets the headings, the normal width the body copy.
+ * Two families, no mono: small labels use the body face in sentence case.
+ * Both ship latin-ext, which Czech diacritics require.
+ *
+ * Neither is variable, so only the weights the design uses are loaded.
  */
-/*
- * Font payload is the single biggest lever on mobile LCP here, so each family
- * ships only what the design actually uses:
- *  - Gabarito as one variable file, no extra axes
- *  - IBM Plex Mono at one weight, unpreloaded — it only sets small labels,
- *    so letting it swap in keeps it out of the critical path
- */
-const display = Gabarito({
+const display = Barlow_Semi_Condensed({
   subsets: ['latin', 'latin-ext'],
+  weight: ['500', '600'],
   display: 'swap',
   variable: '--font-display',
 });
 
-const body = Source_Sans_3({
+const body = Barlow({
   subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--font-body',
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400'],
-  display: 'swap',
-  variable: '--font-mono',
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -76,7 +66,7 @@ export default function RootLayout({
   return (
     <html
       lang="cs"
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      className={`${display.variable} ${body.variable}`}
     >
       <head>
         {/* Without JS the observer never runs, so unhide everything */}

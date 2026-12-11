@@ -102,8 +102,7 @@ export function ServiceAreaMap() {
                     x={borderNote.position.x}
                     y={borderNote.position.y + i * 15}
                     textAnchor="middle"
-                    fontSize={11}
-                    letterSpacing="0.04em"
+                    fontSize={12}
                     className="fill-slate"
                   >
                     {line}
@@ -118,13 +117,12 @@ export function ServiceAreaMap() {
                       x={x}
                       y={y}
                       textAnchor="middle"
-                      fontSize={10}
-                      letterSpacing="0.08em"
+                      fontSize={11}
                       strokeWidth={3.5}
                       paintOrder="stroke"
-                      className="stroke-surface fill-slate font-mono"
+                      className="stroke-surface fill-slate"
                     >
-                      {km} KM
+                      {km} km
                     </text>
                   );
                 })}
@@ -146,7 +144,7 @@ export function ServiceAreaMap() {
                       x={town.labelX}
                       y={town.labelY}
                       textAnchor={town.anchor}
-                      fontSize={11.5}
+                      fontSize={12.5}
                       strokeWidth={3}
                       paintOrder="stroke"
                       className="stroke-surface fill-slate"
@@ -171,8 +169,8 @@ export function ServiceAreaMap() {
                   x={CX}
                   y={CY - 24}
                   textAnchor="middle"
-                  fontSize={14}
-                  fontWeight={700}
+                  fontSize={15}
+                  fontWeight={600}
                   strokeWidth={4}
                   paintOrder="stroke"
                   className="stroke-surface fill-ink"

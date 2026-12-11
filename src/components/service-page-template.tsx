@@ -138,9 +138,9 @@ export function ServicePageTemplate({
                       <li key={step.title} className="flex gap-4">
                         <span
                           aria-hidden="true"
-                          className="mt-0.5 font-mono text-label text-brick"
+                          className="w-4 shrink-0 font-semibold tabular-nums text-brick"
                         >
-                          {String(i + 1).padStart(2, '0')}
+                          {i + 1}.
                         </span>
                         <div>
                           <h3 className="font-medium leading-snug">{step.title}</h3>

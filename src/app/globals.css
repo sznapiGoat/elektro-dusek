@@ -116,9 +116,9 @@
     }
   }
 
-  /* Panel label — set like the printed strips on a Loxone distribution board */
+  /* Small label: body face, sentence case, no tracking */
   .panel-label {
-    @apply font-mono text-label uppercase text-slate;
+    @apply font-sans text-sm font-semibold text-slate;
   }
 }
 
