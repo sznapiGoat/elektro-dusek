@@ -47,17 +47,19 @@ export function Header() {
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'relative block px-3 py-2 text-sm transition-colors',
+                        'group relative block px-3 py-2 text-sm transition-colors duration-150',
                         active ? 'text-ink' : 'text-slate hover:text-ink',
                       )}
                     >
                       {item.label}
-                      {active && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-x-3 bottom-0.5 h-0.5 bg-brick"
-                        />
-                      )}
+                      {/* The active marker doubles as the hover line */}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'absolute inset-x-3 bottom-0.5 h-0.5 origin-left bg-brick transition-transform duration-150 ease-out',
+                          active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
+                        )}
+                      />
                     </Link>
                   </li>
                 );
@@ -66,8 +68,12 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            {/* From xl the nav itself carries Kontakt, and there is no room left */}
+            <Button asChild variant="outline" className="hidden lg:inline-flex xl:hidden">
+              <Link href="/kontakt">Poptávka</Link>
+            </Button>
             {/* Below md the number lives in the bottom call bar instead */}
-            <Button asChild size="sm" className="hidden md:inline-flex">
+            <Button asChild className="hidden tabular-nums md:inline-flex">
               <a href={`tel:${site.phoneHref}`}>
                 <Phone aria-hidden="true" />
                 {site.phone}
@@ -97,7 +103,7 @@ export function Header() {
       {open && (
         <div
           id="mobile-nav"
-          className="border-t border-hairline bg-paper xl:hidden"
+          className="border-t border-hairline bg-paper duration-150 ease-out animate-in fade-in slide-in-from-top-1 xl:hidden"
         >
           <Container>
             <nav aria-label="Mobilní navigace" className="py-2">
@@ -120,6 +126,9 @@ export function Header() {
                   );
                 })}
               </ul>
+              <Button asChild size="lg" variant="outline" className="mb-4 mt-2 w-full">
+                <Link href="/kontakt">Poslat poptávku</Link>
+              </Button>
             </nav>
           </Container>
         </div>

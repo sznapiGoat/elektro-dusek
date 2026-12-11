@@ -79,6 +79,21 @@
   }
 
   /*
+   * The gallery's mask reveal, used once on the site: the photo row is
+   * uncovered top to bottom instead of fading up.
+   */
+  .reveal.reveal-mask {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.reveal-mask[data-visible='true'] {
+    clip-path: inset(0);
+  }
+
+  /*
    * Hero entrance: heading, lead, call button, 80 ms apart. Runs once on
    * load and is the only motion above the fold.
    */
@@ -94,6 +109,10 @@
 
     .reveal {
       transition-duration: 0.4s;
+    }
+
+    .reveal.reveal-mask {
+      transition-duration: 0.45s;
     }
   }
 
@@ -116,9 +135,11 @@
   }
 
   /* Never leave revealed content stuck at opacity 0 */
-  .reveal {
+  .reveal,
+  .reveal.reveal-mask {
     opacity: 1;
     transform: none;
+    clip-path: none;
   }
 
   .hero-in {

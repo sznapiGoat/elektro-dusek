@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { Phone } from 'lucide-react';
 
 import { Container } from '@/components/primitives';
@@ -8,8 +9,9 @@ import { hero, site } from '@/lib/site';
 
 /**
  * One of the client's own photos across the full width, a scrim for the
- * text, the trade + town in the H1 and the phone number. Nothing else —
- * the visitor came to find out whether we work near them and to call.
+ * text, the trade + town in the H1 and the phone number, with the enquiry
+ * form as the quieter second option. Nothing else — the visitor came to find
+ * out whether we work near them and to call.
  *
  * The call button carries id="hero-call" so the mobile call bar can stay
  * out of the way while this one is on screen.
@@ -43,7 +45,7 @@ export function Hero() {
           {hero.lead}
         </p>
         <div
-          className="hero-in mt-8 md:mt-10"
+          className="hero-in mt-8 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-10"
           style={{ '--hero-delay': '160ms' } as React.CSSProperties}
         >
           <Button asChild size="xl" className="w-full sm:w-auto">
@@ -51,6 +53,10 @@ export function Hero() {
               <Phone aria-hidden="true" />
               {site.phone}
             </a>
+          </Button>
+          {/* For desktop visitors, where tel: often goes nowhere */}
+          <Button asChild size="lg" variant="quiet" className="w-full sm:h-14 sm:w-auto">
+            <Link href="/kontakt">Poslat poptávku</Link>
           </Button>
         </div>
       </Container>

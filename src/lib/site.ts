@@ -8,7 +8,7 @@ export const site = {
   name: 'Elektro Dušek',
   legalName: 'Elektro Dušek',
   /* Strapline taken verbatim from the company van livery */
-  tagline: 'Komplexní řešení elektroinstalace a moderních technologií',
+  tagline: 'Elektroinstalace, revize a poradenství',
   description:
     'Rodinná elektroinstalatérská firma ze Znojma. Elektroinstalace, revize elektro a revize spotřebičů pro Znojmo a okolí do 50 km.',
   url: 'https://elektro-dusek.vercel.app',

@@ -14,7 +14,7 @@ import { site } from '@/lib/site';
  * touching the markup — see README.
  */
 const fieldClass =
-  'w-full border border-hairline bg-surface px-4 py-3 text-ink transition-colors placeholder:text-slate hover:border-ink/25 focus:border-ink focus:outline-none';
+  'w-full border border-hairline bg-surface px-4 py-3 text-ink transition-colors placeholder:text-slate hover:border-ink/25 focus:border-ink';
 
 export function ContactForm() {
   const [sent, setSent] = React.useState(false);

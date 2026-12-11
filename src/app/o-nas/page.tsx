@@ -64,10 +64,9 @@ export default function ONasPage() {
       <section className="py-20 lg:py-28">
         <Container>
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
-            <div className="space-y-6 lg:col-span-7">
-              <Reveal>
-                <h2 className="text-display-sm">Elektrikařinu děláme v rodině</h2>
-              </Reveal>
+            {/* Revealed as one block: text being read doesn't move */}
+            <Reveal className="space-y-6 lg:col-span-7">
+              <h2 className="text-display-sm">Elektrikařinu děláme v rodině</h2>
 
               {[
                 'Elektrikařinu děláme v rodině dlouho a předává se u nás dál. Když víte, že se za vámi za deset let někdo přijede podívat do rozvaděče, popisujete jističe pořádně hned napoprvé.',
@@ -75,13 +74,11 @@ export default function ONasPage() {
                 'Většinu zakázek nám dnes přinesou doporučení od lidí, pro které jsme už něco dělali. To je u řemesla ta nejlepší i nejnemilosrdnější zpětná vazba: jedna odbytá zakázka se v okrese roznese rychleji než deset povedených.',
                 'Za ta léta jsme se posunuli od klasických rozvodů k instalacím, kde se řeší podsvícené podhledy, řízené větrání, tepelná čerpadla a sběrnicové systémy propojující světla, žaluzie a vytápění do jednoho celku. Základ ale zůstává stejný: čistě natažená kabeláž, správně dimenzované jištění a rozvaděč, ve kterém se dá vyznat.',
               ].map((paragraph, i) => (
-                <Reveal key={i} index={i}>
-                  <p className="max-w-prose text-[1.0625rem] leading-[1.75] text-ink/85">
-                    {paragraph}
-                  </p>
-                </Reveal>
+                <p key={i} className="max-w-prose text-lg leading-relaxed text-ink/85">
+                  {paragraph}
+                </p>
               ))}
-            </div>
+            </Reveal>
 
             <aside className="lg:col-span-5">
               <div className="lg:sticky lg:top-28 space-y-8">
@@ -128,7 +125,7 @@ export default function ONasPage() {
                 <div className="border border-hairline p-8">
                   <PanelLabel>Jezdíme do obcí</PanelLabel>
                   <p className="mt-5 leading-relaxed text-slate">
-                    {serviceAreas.join(' · ')} a dalších obcí znojemského
+                    {serviceAreas.join(', ')} a dalších obcí znojemského
                     okresu.
                   </p>
                   <p className="mt-5 text-sm text-slate">

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Phone } from 'lucide-react';
 
 import { Container, PanelLabel } from '@/components/primitives';
@@ -11,8 +12,8 @@ type CTASectionProps = {
 };
 
 /**
- * Closing band. One action — the phone — with the e-mail address beside it
- * as plain contact info for people who'd rather write. The label above the
+ * Closing band. The phone leads; the enquiry form is the quieter second
+ * button and the e-mail sits under them as plain contact info. The label above the
  * heading is opt-in; the homepage leaves it off.
  */
 export function CTASection({
@@ -33,12 +34,17 @@ export function CTASection({
           </div>
 
           <div className="flex flex-col gap-4 lg:col-span-5 lg:items-end">
-            <Button asChild size="xl" className="w-full sm:w-auto">
-              <a href={`tel:${site.phoneHref}`}>
-                <Phone aria-hidden="true" />
-                {site.phone}
-              </a>
-            </Button>
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <Button asChild size="xl" className="w-full sm:w-auto">
+                <a id="cta-call" href={`tel:${site.phoneHref}`}>
+                  <Phone aria-hidden="true" />
+                  {site.phone}
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="quiet" className="w-full sm:h-14 sm:w-auto">
+                <Link href="/kontakt">Poslat poptávku</Link>
+              </Button>
+            </div>
             <p className="text-paper/75">
               nebo napište na{' '}
               <a

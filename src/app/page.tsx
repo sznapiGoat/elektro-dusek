@@ -77,8 +77,9 @@ export default function HomePage() {
           {/*
             One row at a common height, widths following each photo: the
             finished board (portrait), the bathroom ceiling, the wardrobe.
+            The site's one MaskReveal: the row uncovers top to bottom.
           */}
-          <Reveal className="mt-10 grid gap-6 md:grid-cols-12 lg:mt-14 lg:gap-8">
+          <Reveal className="reveal-mask mt-10 grid gap-6 md:grid-cols-12 lg:mt-14 lg:gap-8">
             {home.work.shots.map((shot, i) => (
               <figure key={shot.image} className={galleryColumns[i]}>
                 <div

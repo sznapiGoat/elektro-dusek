@@ -92,7 +92,7 @@ export default function KontaktPage() {
                 <div className="border border-hairline p-8">
                   <PanelLabel>Obce v dosahu</PanelLabel>
                   <p className="mt-5 leading-relaxed text-slate">
-                    {serviceAreas.join(' · ')} a další obce znojemského okresu.
+                    {serviceAreas.join(', ')} a další obce znojemského okresu.
                   </p>
                 </div>
               </div>

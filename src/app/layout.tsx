@@ -81,7 +81,7 @@ export default function RootLayout({
       <head>
         {/* Without JS the observer never runs, so unhide everything */}
         <noscript>
-          <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
+          <style>{`.reveal{opacity:1 !important;transform:none !important;clip-path:none !important}`}</style>
         </noscript>
       </head>
       <body className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">

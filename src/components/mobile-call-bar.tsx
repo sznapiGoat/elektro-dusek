@@ -11,27 +11,36 @@ import { cn } from '@/lib/utils';
  * Phone-only call bar pinned to the bottom edge. Hidden from md up, where the
  * number sits in the header.
  *
- * While the hero's own call button (#hero-call) is on screen the bar steps
- * aside, so there is never a second, identical button right under it. On
- * pages without a hero the bar is simply always there.
+ * While a big on-page call button (#hero-call, #cta-call) is on screen the
+ * bar steps aside, so there is never a second, identical button right under
+ * it. Everywhere else the bar is there.
  */
+const CALL_BUTTON_IDS = ['hero-call', 'cta-call'];
+
 export function MobileCallBar() {
   const pathname = usePathname();
   /* Only the homepage has a hero call button, and on load it is always in
      view — start hidden there so the bar doesn't slide away on hydration */
-  const [heroCallVisible, setHeroCallVisible] = React.useState(pathname === '/');
+  const [callButtonVisible, setCallButtonVisible] = React.useState(pathname === '/');
 
   React.useEffect(() => {
-    const target = document.getElementById('hero-call');
-    if (!target || typeof IntersectionObserver === 'undefined') {
-      setHeroCallVisible(false);
+    const targets = CALL_BUTTON_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
+    if (targets.length === 0 || typeof IntersectionObserver === 'undefined') {
+      setCallButtonVisible(false);
       return;
     }
 
-    const observer = new IntersectionObserver(([entry]) =>
-      setHeroCallVisible(entry.isIntersecting),
-    );
-    observer.observe(target);
+    const onScreen = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) onScreen.add(entry.target);
+        else onScreen.delete(entry.target);
+      }
+      setCallButtonVisible(onScreen.size > 0);
+    });
+    targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [pathname]);
 
@@ -39,13 +48,13 @@ export function MobileCallBar() {
     <div
       className={cn(
         'fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-paper pb-[env(safe-area-inset-bottom)] transition-transform duration-150 ease-out md:hidden',
-        heroCallVisible && 'translate-y-full',
+        callButtonVisible && 'translate-y-full',
       )}
     >
       <a
         href={`tel:${site.phoneHref}`}
-        tabIndex={heroCallVisible ? -1 : undefined}
-        aria-hidden={heroCallVisible || undefined}
+        tabIndex={callButtonVisible ? -1 : undefined}
+        aria-hidden={callButtonVisible || undefined}
         className="flex h-16 items-center justify-center gap-3 bg-brick text-lg font-semibold text-paper active:bg-brick-dark [-webkit-tap-highlight-color:transparent]"
       >
         <Phone aria-hidden="true" className="size-5" />

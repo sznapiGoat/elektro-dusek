@@ -59,7 +59,7 @@ export function Reveal({ children, className, index = 0, as: Tag = 'div' }: Reve
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ref={ref as any}
       data-visible={visible ? 'true' : undefined}
-      style={{ '--reveal-delay': `${Math.min(index * 70, 350)}ms` } as React.CSSProperties}
+      style={{ '--reveal-delay': `${Math.min(index * 80, 320)}ms` } as React.CSSProperties}
       className={cn('reveal', className)}
     >
       {children}
