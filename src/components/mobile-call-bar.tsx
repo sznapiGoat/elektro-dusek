@@ -45,7 +45,8 @@ export function MobileCallBar() {
   }, [pathname]);
 
   return (
-    <div
+    <aside
+      aria-label="Rychlý kontakt"
       className={cn(
         'fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-paper pb-[env(safe-area-inset-bottom)] transition-transform duration-150 ease-out md:hidden',
         callButtonVisible && 'translate-y-full',
@@ -61,6 +62,6 @@ export function MobileCallBar() {
         Zavolat
         <span className="font-normal tabular-nums text-paper">{site.phone}</span>
       </a>
-    </div>
+    </aside>
   );
 }
