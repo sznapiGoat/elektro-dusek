@@ -59,7 +59,7 @@ export function MobileCallBar() {
       >
         <Phone aria-hidden="true" className="size-5" />
         Zavolat
-        <span className="font-normal tabular-nums text-paper/85">{site.phone}</span>
+        <span className="font-normal tabular-nums text-paper">{site.phone}</span>
       </a>
     </div>
   );
